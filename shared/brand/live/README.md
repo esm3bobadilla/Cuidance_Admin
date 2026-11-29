@@ -6,7 +6,7 @@ for the static Live previews. Both are sample previews, not the live app or webs
 | File | Used in |
 | --- | --- |
 | `app-welcome.jpg` | Cuidance App preview, inside the phone frame (420 x 968 screen ratio) |
-| `web-home-hero.jpg` | Brand Website preview, decorative hero background (`alt=""`) |
+| `web-home-hero.jpg` | Not in use since Nov 29, 2026: Live > Brand Website now shows the Team 03 Brand Website prototype (`admin-web/public/brand-website/`). Kept as an approved asset |
 
 Open dependency (prototype handoff notes): the App screen is the welcome-screen fallback,
 not the PR22 build. Replace it inside the same phone frame once PR22 is confirmed as the

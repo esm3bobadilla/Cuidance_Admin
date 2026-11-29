@@ -154,7 +154,9 @@ Cuidance_Admin/
 ├── admin-web/             Admin Web app for the browser
 │   ├── app/               Routes from the Week 10 route map (see `docs/Week-10/route-map.md`), `/dev` component preview, custom 404; Phase 2 PR 1 adds `content/product-library`, `email` and `live/app`, `live/website`
 │   │   └── _screens/      Shared structure for the route-map screens (not a route)
-│   └── components/        Shared components: layout, ui, forms, data, feedback, content, overlay (drawer, dialog, popover)
+│   ├── components/        Shared components: layout, ui, forms, data, feedback, content, overlay (drawer, dialog, popover)
+│   └── public/
+│       └── brand-website/ The Brand Website preview page shown in Live > Brand Website (built from the Team 03 prototype; see `docs/Phase-3/brand-website/`)
 ├── supabase/              Phase 2: Supabase config, migrations, local seed and database tests; Phase A3: the invitations Edge Function (functions/) and email templates (templates/); role migration Stage 1: rollback/ (reviewed rollback scripts, never run automatically)
 ├── shared/                Shared content and rules for Admin Web
 │   ├── content/           Admin Web screen names, navigation, permission matrix, page wording and sample data, theme and display settings
@@ -184,7 +186,7 @@ Cuidance_Admin/
 │   ├── Phase-A4/          Phase A4 release readiness: checks, security review, known limitations, go-live checklist
 │   ├── Phase-B1/          Phase B1 prototype implementation: role migration plan, progress and checks
 │   ├── Phase-B2/          Phase 2 PR 1 (Content, Product Library, Email, Live, role wording) and PR 2 (functional demo workflows): notes and checks
-│   ├── Phase-3/           Phase 3 visual polish and QA: changes against the baseline, QA results, branch inventory, before-and-after images; polish/ for the follow-up Admin Web polish pass; visual-package-01/ for the Visual Package 01 asset update
+│   ├── Phase-3/           Phase 3 visual polish and QA: changes against the baseline, QA results, branch inventory, before-and-after images; polish/ for the follow-up Admin Web polish pass; visual-package-01/ for the Visual Package 01 asset update; brand-website/ for the Brand Website preview (source, build script, checks)
 │   └── archived/
 │       └── admin-mobile/  Archived Admin Mobile reference (no active work)
 ├── README.md
