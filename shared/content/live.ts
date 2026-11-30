@@ -32,10 +32,6 @@ export type LiveUpdate = {
   history: LiveHistoryEntry[];
 };
 
-// Link to the Brand Website prototype. VERIFY: Team 03 to confirm the address. While it is
-// empty, the screen says the link isn't set yet instead of guessing an address.
-export const brandWebsitePrototypeUrl = '';
-
 export const liveAreas = ['Guidance', 'Quiz', 'Partner', 'Homepage', 'Article', 'Footer', 'Onboarding'];
 
 export const liveStatusMeta: Record<LiveStatus, { label: string; icon: 'doc' | 'review' | 'alert' | 'check' | 'live' | 'lock' }> = {
@@ -61,7 +57,7 @@ export const liveCurrent: Record<LiveSurface, { headline: string; facts: { label
     facts: [
       { label: 'Address', value: 'Brand Website (sample)' },
       { label: 'Last publish', value: 'Nov 11 by Team member B' },
-      { label: 'Pages', value: 'Home, About, Explore, What is new' },
+      { label: 'Pages', value: 'Home, About Cuidance, Explore, What’s new, News & Articles, Download App' },
     ],
   },
 };
@@ -268,7 +264,7 @@ export const liveCopy = {
   title: { app: 'Cuidance App', website: 'Brand Website' },
   description: {
     app: 'A static preview of the Cuidance App, with the updates waiting to go live.',
-    website: 'A static preview of the Brand Website, with the updates waiting to go live.',
+    website: 'A preview of the Brand Website you can click through, with the updates waiting to go live.',
   },
   accessLabel: 'Your access to Live updates',
   roleNote: {
@@ -288,22 +284,18 @@ export const liveCopy = {
     liveBadge: { app: 'Live (sample)', website: 'Published (sample)' },
     phoneLabel: 'Smartphone showing the Cuidance App (static preview)',
     phoneAlt: 'Cuidance App welcome screen: Beauty guidance that fits you, with a Create account button',
-    browserLabel: 'Browser window showing the Brand Website (static preview)',
-    address: 'Brand Website (sample)',
-    siteNav: ['Home', 'About Cuidance', 'Explore', 'What is new'],
-    siteEyebrow: 'Hair care · Skin care · Makeup · Body care',
-    siteBody:
-      'Cuidance is a mobile app for people of every gender, background and experience level. It offers clear, educational guidance so you can learn what may fit before deciding.',
-    siteHelps: 'How Cuidance helps',
-    siteHelpItems: ['Guidance based on what you choose to share', 'Ingredient notes in plain words', 'Try the quiz before making an account'],
-    openPrototype: 'Open the Brand Website prototype',
+    // Brand Website: the Team 03 prototype, shown inside Admin Web (sample, not live)
+    siteFrameTitle: 'Cuidance Brand Website (interactive preview, sample)',
+    openPrototype: 'Open the Brand Website preview',
     openPrototypeNew: '(opens in a new tab)',
-    prototypeNotSet: 'Brand Website prototype link not set yet (VERIFY with Team 03).',
     unavailableTitle: 'This preview is unavailable.',
     unavailableBody: 'The static preview could not be shown. The update history below still works.',
     openFull: 'Open full-size preview',
     fullTitle: { app: 'Cuidance App preview', website: 'Brand Website preview' },
-    fullNote: 'Static preview inside Admin Web. Demo mode: nothing here is live.',
+    fullNote: {
+      app: 'Static preview inside Admin Web. Demo mode: nothing here is live.',
+      website: 'Brand Website preview inside Admin Web. Use the site’s own menu and links to move between pages. Demo mode: nothing here is live.',
+    },
     deviceLabel: 'Preview width',
     devices: { desktop: 'Desktop', tablet: 'Tablet', mobile: 'Mobile' },
     close: 'Close preview',

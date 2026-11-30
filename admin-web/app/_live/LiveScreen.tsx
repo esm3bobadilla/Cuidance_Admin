@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { adminScreens } from '../../../shared/content/admin-web-screens';
 import {
-  brandWebsitePrototypeUrl,
   liveAreas,
   liveCopy as copy,
   liveCurrent,
@@ -15,7 +14,6 @@ import {
 import { can } from '../../../shared/content/permissions';
 import { memberName } from '../../../shared/content/team-roster';
 import appWelcome from '../../../shared/brand/live/app-welcome.jpg';
-import webHero from '../../../shared/brand/live/web-home-hero.jpg';
 import { DemoBanner } from '../../components/feedback/DemoBanner';
 import { StateMessage } from '../../components/feedback/StateMessage';
 import { Select } from '../../components/forms/Select';
@@ -316,7 +314,13 @@ export function LiveScreen({ surface, state = 'ready' }: { surface: LiveSurface;
 
   return (
     <main className="shell">
-      <PageHeader eyebrow={copy.eyebrow} title={copy.title[surface]} description={copy.description[surface]} />
+      <PageHeader
+        eyebrow={copy.eyebrow}
+        title={copy.title[surface]}
+        description={copy.description[surface]}
+        // Visual Package 01: the Live signal sits once, in the header (not in the preview label)
+        mark={<CuIcon name="live" variant="badge" size={48} />}
+      />
       <nav aria-label={copy.navLabel} className={styles.switcher}>
         <ul>
           {(['app', 'website'] as const).map((s) => (
@@ -347,14 +351,15 @@ export function LiveScreen({ surface, state = 'ready' }: { surface: LiveSurface;
         <StateMessage kind="error" title={copy.states.errorTitle} body={copy.states.errorBody} action={<Button onClick={() => setLoadState('ready')}>{copy.states.retry}</Button>} />
       )}
 
+      {/* Brand Website: the preview spans the full width so the site is readable; the App layout is unchanged */}
       {loadState !== 'loading' && loadState !== 'error' && (
-        <div className={styles.layout}>
+        <div className={surface === 'website' ? `${styles.layout} ${styles.layoutWide}` : styles.layout}>
           <section className={styles.panel} aria-labelledby="lv-preview-heading">
             <div className={styles.panelHead}>
               <h2 id="lv-preview-heading" className={styles.sectionTitle}>
                 {copy.preview.heading}
               </h2>
-              <StatusBadge label={copy.preview.liveBadge[surface]} icon="live" tone="success" />
+              <StatusBadge label={copy.preview.liveBadge[surface]} tone="success" />
             </div>
             <dl className={styles.facts}>
               {liveCurrent[surface].facts.map((f) => (
@@ -389,7 +394,7 @@ export function LiveScreen({ surface, state = 'ready' }: { surface: LiveSurface;
               ) : surface === 'app' ? (
                 <PhoneFrame headline={headline} changed={headline !== liveCurrent.app.headline} />
               ) : (
-                <BrowserFrame headline={headline} />
+                <BrandSiteFrame />
               )}
             </div>
             {preview.kind !== 'unavailable' && (
@@ -401,15 +406,9 @@ export function LiveScreen({ surface, state = 'ready' }: { surface: LiveSurface;
             )}
             {surface === 'website' && (
               <p className={styles.prototypeLink}>
-                {brandWebsitePrototypeUrl ? (
-                  <a href={brandWebsitePrototypeUrl} target="_blank" rel="noopener noreferrer">
-                    <CuIcon name="web" size={16} /> {copy.preview.openPrototype} <span className="visually-hidden">{copy.preview.openPrototypeNew}</span>
-                  </a>
-                ) : (
-                  <>
-                    <CuIcon name="alert" size={16} /> {copy.preview.prototypeNotSet}
-                  </>
-                )}
+                <a href={brandSitePath} target="_blank" rel="noopener noreferrer">
+                  <CuIcon name="web" size={16} /> {copy.preview.openPrototype} <span className="visually-hidden">{copy.preview.openPrototypeNew}</span>
+                </a>
               </p>
             )}
           </section>
@@ -591,7 +590,7 @@ export function LiveScreen({ surface, state = 'ready' }: { surface: LiveSurface;
           </Button>
         }
       >
-        <p>{copy.preview.fullNote}</p>
+        <p>{copy.preview.fullNote[surface]}</p>
         {surface === 'website' && (
           <div role="group" aria-label={copy.preview.deviceLabel} className={styles.devices}>
             {(['desktop', 'tablet', 'mobile'] as const).map((d) => (
@@ -607,7 +606,7 @@ export function LiveScreen({ surface, state = 'ready' }: { surface: LiveSurface;
             <PhoneFrame headline={headline} changed={headline !== liveCurrent.app.headline} large />
           ) : (
             <div className={styles.fullSite} data-device={device}>
-              <BrowserFrame headline={headline} />
+              <BrandSiteFrame device={device} large />
             </div>
           )}
         </div>
@@ -685,37 +684,17 @@ function PhoneFrame({ headline, changed, large = false }: { headline: string; ch
   );
 }
 
-// The approved website preview frame: a browser bar, the site navigation and the hero
-function BrowserFrame({ headline }: { headline: string }) {
+// Brand Website preview (Nov 29, 2026): the Team 03 Brand Website prototype, built into
+// public/brand-website/ without its prototype review controls (see docs/Phase-3/brand-website/).
+// Its own navigation (Home, About Cuidance, Explore, News, detail pages, Download App) works
+// inside the frame. The frame is sandboxed: the site's scripts can't reach Admin Web or its
+// storage. The Admin preview controls choose the device layout (?vp=).
+type SiteDevice = 'desktop' | 'tablet' | 'mobile';
+const brandSitePath = `${base}/brand-website/cuidance-brand-website.html`;
+function BrandSiteFrame({ device = 'desktop', large = false }: { device?: SiteDevice; large?: boolean }) {
   return (
-    <figure className={styles.browser} aria-label={copy.preview.browserLabel}>
-      <div className={styles.browserBar} aria-hidden="true">
-        <span className={styles.dots}>
-          <span />
-          <span />
-          <span />
-        </span>
-        <span className={styles.address}>{copy.preview.address}</span>
-      </div>
-      <div className={styles.site}>
-        <p className={styles.siteNav}>{copy.preview.siteNav.join(' · ')}</p>
-        <div className={styles.siteHero}>
-          <img src={webHero.src} width={webHero.width} height={webHero.height} alt="" className={styles.siteHeroArt} />
-          <div className={styles.siteHeroText}>
-            <p className={styles.siteEyebrow}>{copy.preview.siteEyebrow}</p>
-            <p className={styles.siteHeadline}>{headline}</p>
-            <p className={styles.siteBody}>{copy.preview.siteBody}</p>
-          </div>
-        </div>
-        <div className={styles.siteHelps}>
-          <p className={styles.siteHelpsTitle}>{copy.preview.siteHelps}</p>
-          <ul>
-            {copy.preview.siteHelpItems.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </div>
-      </div>
+    <figure className={large ? `${styles.siteFrame} ${styles.siteFrameLarge}` : styles.siteFrame} data-device={device}>
+      <iframe key={device} src={`${brandSitePath}?vp=${device}`} title={copy.preview.siteFrameTitle} sandbox="allow-scripts" loading="lazy" className={styles.siteFrameView} />
     </figure>
   );
 }
