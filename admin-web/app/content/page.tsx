@@ -1,5 +1,6 @@
 import { contentWorkspaceCopy as copy } from '../../../shared/content/content-workspace';
-import heroContent from '../../../shared/brand/heroes/hero-content.jpg';
+// Approved Content hero (Team 03, Dec 1, 2026), used exactly as supplied
+import heroContent from '../../../shared/brand/heroes/hero-content-v2.webp';
 import { HeroBanner } from '../../components/ui/HeroBanner';
 import { ContentNav } from '../_contentWorkspace/ContentNav';
 import { ContentWorkspace } from '../_contentWorkspace/ContentWorkspace';
@@ -13,7 +14,7 @@ export const metadata = screenMetadata('content');
 export default function Page() {
   return (
     <main className="shell">
-      <HeroBanner title={copy.heroTitle} description={copy.heroSubtitle} image={heroContent} />
+      <HeroBanner title={copy.heroTitle} description={copy.heroSubtitle} image={heroContent} anchorArt={{ artStart: 0.45 }} />
       <ContentNav current="content" />
       <p className="note">{copy.sampleNote}</p>
       <ContentWorkspace />

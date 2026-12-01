@@ -10,8 +10,10 @@ import { useDemo } from '../_data/demoStore';
 import { can, roleNames } from '../../../shared/content/permissions';
 import { isOpen } from '../../../shared/review-loop/review-decisions';
 import { uiSymbols } from '../../../shared/content/ui-symbols';
-import heroDashboard from '../../../shared/brand/heroes/hero-dashboard.jpg';
-import heroDashboardWide from '../../../shared/brand/heroes/hero-dashboard-wide.jpg';
+// Approved Dashboard hero (Team 03, Dec 1, 2026), used exactly as supplied
+import heroDashboard from '../../../shared/brand/heroes/hero-dashboard-v2.webp';
+// The approved image's own plain paper strip (left 240 px, mirrored), for a seamless left area
+import heroDashboardPaper from '../../../shared/brand/heroes/hero-dashboard-v2-paper.webp';
 import glanceReview from '../../../shared/brand/illustrations/glance/glance-review.svg';
 import glanceEmail from '../../../shared/brand/illustrations/glance/glance-email.svg';
 import glanceApp from '../../../shared/brand/illustrations/glance/glance-app.svg';
@@ -48,7 +50,8 @@ export function DashboardHero() {
       title={first ? `${greeting}, ${first}.` : `${greeting}.`}
       description={copy.subtitle}
       image={heroDashboard}
-      wideImage={heroDashboardWide}
+      // Whole artwork at the right, at most 264 px tall (the earlier banner was 240 px)
+      anchorArt={{ artStart: 0.467, maxArtHeight: 'calc(var(--space-48) * 5 + var(--space-24))', paper: heroDashboardPaper }}
     />
   );
 }
