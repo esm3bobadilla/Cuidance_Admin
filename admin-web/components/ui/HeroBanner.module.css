@@ -124,3 +124,71 @@
     border-radius: var(--radius-medium) var(--radius-medium) 0 0;
   }
 }
+
+/* ---------- Anchored artwork (Dashboard and Content, Dec 1, 2026) ----------
+   Screens 1024 px and up: the whole artwork keeps its own proportions at the bottom right,
+   at most --hero-art-max tall; the banner is never shorter than the artwork. The space to
+   its left is filled with the artwork's own plain paper (its left edge, enlarged),
+   so no colour is added. The text panel always ends before the artwork's objects. */
+.anchored {
+  container-type: inline-size;
+  --hero-art-h: min(calc(100cqw * var(--hero-h) / var(--hero-w)), var(--hero-art-max, 100cqw));
+  --hero-art-w: calc(var(--hero-art-h) * var(--hero-w) / var(--hero-h));
+}
+
+.anchored::before {
+  padding-top: min(calc(100% * var(--hero-h) / var(--hero-w)), var(--hero-art-max, 100%));
+}
+
+.anchored .art {
+  background-image: var(--hero-src);
+  background-repeat: no-repeat;
+  background-position: 0 50%;
+  background-size: 400% auto;
+}
+
+.anchored .image {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: var(--hero-art-w);
+  height: var(--hero-art-h);
+  object-fit: contain;
+}
+
+.anchored .text {
+  max-width: min(520px, 50%, calc(100cqw - (1 - var(--hero-art-start)) * var(--hero-art-w) - var(--space-24) - var(--space-16)));
+}
+
+/* Phones and tablets: the existing behaviour (the whole artwork as a strip above the text) */
+@media (max-width: 1023px) {
+  .anchored::before {
+    padding-top: 0;
+  }
+
+  .anchored .art {
+    background-image: none;
+  }
+
+  .anchored .image {
+    position: static;
+    width: 100%;
+    height: 100%;
+  }
+
+  .anchored .text {
+    max-width: none;
+  }
+}
+
+/* Dashboard (Dec 1, 2026): the paper to the left of the artwork continues the artwork's own
+   plain paper at the same scale, mirrored at the join and at each repeat, so the grain and
+   tone run on without a seam. The enlarged paper stays underneath for any extra height. */
+@media (min-width: 1024px) {
+  .paper .art {
+    background-image: var(--hero-paper), var(--hero-src);
+    background-repeat: repeat-x, no-repeat;
+    background-size: auto var(--hero-art-h), 400% auto;
+    background-position: right var(--hero-art-w) bottom 0, 0 50%;
+  }
+}
