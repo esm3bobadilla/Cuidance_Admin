@@ -7,7 +7,7 @@ extracted unchanged. Used by `admin-web/components/ui/HeroBanner.tsx`.
 | --- | --- |
 | `hero-dashboard-v2.webp` | Dashboard (Dec 1, 2026), all widths |
 | `hero-content-v2.webp` | Content (Dec 1, 2026) |
-| `hero-dashboard-v2-paper.webp` | Dashboard: the paper to the left of the artwork on wide screens. Made from `hero-dashboard-v2.webp`'s own plain left strip (240 px, full height), followed by its mirror image (480 x 666) |
+| `hero-dashboard-v2-paper.webp` | Not used since Dec 2, 2026. Was the Dashboard paper to the left of the artwork on wide screens. Made from `hero-dashboard-v2.webp`'s own plain left strip (240 px, full height), followed by its mirror image (480 x 666) |
 | `hero-dashboard.jpg`, `hero-dashboard-wide.jpg` | Not in use since Dec 1, 2026 (earlier Dashboard banner); kept as approved assets |
 | `hero-content.jpg` | Component preview (`/dev`) only since Dec 1, 2026 (earlier Content banner) |
 | `hero-review.webp` | Review Tasks (Visual Package 01) |
@@ -29,7 +29,8 @@ view and the text sits on the open cream side. The previous JPGs are in Git hist
 and 2000 x 667, about 3:1; no cropping, recoloring or re-encoding). On screens 1024 px and
 up both use `HeroBanner`'s `anchorArt` option: the whole image stays at its own proportions
 at the bottom right, never cropped or stretched, and the text panel always ends before the
-artwork's objects. The Dashboard artwork is at most 264 px tall (the earlier banner was 240
-px); the banner space to its left continues the image's own plain paper (`hero-dashboard-v2-paper.webp`,
-at the artwork's scale and mirrored at the join, so the grain and tone run on without a seam). Phones and
+artwork's objects. Since Dec 2, 2026 the Dashboard banner uses the same full-width treatment as
+Content (the artwork spans the banner, about a third of its width tall); before, it was capped
+at 264 px with the paper strip `hero-dashboard-v2-paper.webp` filling the left (that file is
+no longer used, and stays for reference). Phones and
 tablets keep the existing layout: the whole image as a strip above the text.

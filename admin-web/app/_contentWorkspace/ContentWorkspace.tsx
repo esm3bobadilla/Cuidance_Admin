@@ -14,11 +14,12 @@ import {
 } from '../../../shared/content/content-workspace';
 import { assignableMembers, roleNames } from '../../../shared/content/permissions';
 import { teamRoster } from '../../../shared/content/team-roster';
-import catArticles from '../../../shared/brand/illustrations/content-categories/cat-articles.webp';
-import catProduct from '../../../shared/brand/illustrations/content-categories/cat-product.webp';
-import catReview from '../../../shared/brand/illustrations/content-categories/cat-review.webp';
-import glanceApp from '../../../shared/brand/illustrations/glance/glance-app.svg';
-import glanceWeb from '../../../shared/brand/illustrations/glance/glance-web.svg';
+// Approved Browse by area icons (Team 03, Dec 3, 2026), sliced from the supplied sheet with transparency kept
+import areaGuidance from '../../../shared/brand/illustrations/content-areas/area-guidance.webp';
+import areaProducts from '../../../shared/brand/illustrations/content-areas/area-products.webp';
+import areaApp from '../../../shared/brand/illustrations/content-areas/area-app.webp';
+import areaWebsite from '../../../shared/brand/illustrations/content-areas/area-website.webp';
+import areaPartner from '../../../shared/brand/illustrations/content-areas/area-partner.webp';
 import emptyContent from '../../../shared/brand/illustrations/empty/empty-content.webp';
 import { DataTable } from '../../components/data/DataTable';
 import { Toast } from '../../components/feedback/Toast';
@@ -34,7 +35,7 @@ import styles from './contentWorkspace.module.css';
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 // Approved Cuidance illustrations for Browse by area (decorative: the area name is the link text)
-const tiles = { articles: catArticles, product: catProduct, app: glanceApp, web: glanceWeb, partner: catReview };
+const tiles = { articles: areaGuidance, product: areaProducts, app: areaApp, web: areaWebsite, partner: areaPartner };
 const toggle = <T,>(list: T[], value: T) => (list.includes(value) ? list.filter((v) => v !== value) : [...list, value]);
 
 type Draft = { title: string; type: WorkspaceType; body: string; reviewer: string; priority: string; due: string };
