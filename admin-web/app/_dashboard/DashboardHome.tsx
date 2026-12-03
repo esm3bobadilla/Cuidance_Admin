@@ -12,12 +12,11 @@ import { isOpen } from '../../../shared/review-loop/review-decisions';
 import { uiSymbols } from '../../../shared/content/ui-symbols';
 // Approved Dashboard hero (Team 03, Dec 1, 2026), used exactly as supplied
 import heroDashboard from '../../../shared/brand/heroes/hero-dashboard-v2.webp';
-// The approved image's own plain paper strip (left 240 px, mirrored), for a seamless left area
-import heroDashboardPaper from '../../../shared/brand/heroes/hero-dashboard-v2-paper.webp';
-import glanceReview from '../../../shared/brand/illustrations/glance/glance-review.svg';
-import glanceEmail from '../../../shared/brand/illustrations/glance/glance-email.svg';
-import glanceApp from '../../../shared/brand/illustrations/glance/glance-app.svg';
-import glanceWeb from '../../../shared/brand/illustrations/glance/glance-web.svg';
+// Approved "Today at a glance" icons (Team 03, Dec 2, 2026), sliced from the supplied sheet with transparency kept
+import glanceReview from '../../../shared/brand/illustrations/glance/glance-review-v2.webp';
+import glanceEmail from '../../../shared/brand/illustrations/glance/glance-email-v2.webp';
+import glanceApp from '../../../shared/brand/illustrations/glance/glance-app-v2.webp';
+import glanceWeb from '../../../shared/brand/illustrations/glance/glance-web-v2.webp';
 import { CuIcon } from '../../components/ui/CuIcon';
 import { HeroBanner } from '../../components/ui/HeroBanner';
 import { DecisionNotice } from '../_reviewLoop/DecisionNotice';
@@ -50,8 +49,8 @@ export function DashboardHero() {
       title={first ? `${greeting}, ${first}.` : `${greeting}.`}
       description={copy.subtitle}
       image={heroDashboard}
-      // Whole artwork at the right, at most 264 px tall (the earlier banner was 240 px)
-      anchorArt={{ artStart: 0.467, maxArtHeight: 'calc(var(--space-48) * 5 + var(--space-24))', paper: heroDashboardPaper }}
+      // Whole artwork, full width, like the Content banner (Team 03, Dec 2, 2026)
+      anchorArt={{ artStart: 0.467 }}
     />
   );
 }

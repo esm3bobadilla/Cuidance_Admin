@@ -28,10 +28,12 @@ These files were extracted from it unchanged (no redrawing, recoloring or croppi
 | `mark-sprig.webp` | Small decorative sprig mark |
 | `assign-drawer.webp` | "Assign a review task" drawer |
 | `empty/empty-content.webp`, `empty/empty-review-tasks.webp` | Empty states (provisional until Team 03 confirms Empty states) |
-| `content-categories/cat-*.webp` | Content workspace category tiles |
+| `content-categories/cat-*.webp` | Earlier Content category tiles. `cat-product.webp` is still used by Product Library; the others are no longer used in code |
 | `metrics/kpi-*.webp` | Metrics cards |
 | `email/card-*.webp` | Email template cards and default email images (Phase 2 PR 1) |
-| `glance/glance-*.svg` | Dashboard "Today at a glance" cards. Checked: plain shapes, no scripts or links |
+| `glance/glance-*-v2.webp` | Dashboard "Today at a glance" cards (Team 03, Dec 2, 2026). Sliced from the approved sheet `dashboard-today-at-a-glance-icons.png`: each icon cut at its own edges, centred on a square transparent canvas, scaled to 288 px. Artwork and transparency unchanged, no background added |
+| `glance/glance-*.svg` | Earlier Dashboard icons, no longer used (the files stay for reference). Checked: plain shapes, no scripts or links |
+| `content-areas/area-*.webp` | Content "Browse by area" cards (Team 03, Dec 3, 2026): Guidance (open book), Products (jar and tube), App content (phone), Website (browser), Partner content (people). Sliced from the approved sheet `content-browse-by-area-icons.png`: each rounded illustration tile cut at its own edges, centred on a square transparent canvas, scaled to 256 px. Artwork, tiles and transparency unchanged |
 
 Hero photographs for page banners are in `../heroes/`.
 
