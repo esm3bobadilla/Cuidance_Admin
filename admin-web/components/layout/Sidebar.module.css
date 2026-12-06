@@ -257,9 +257,14 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-8) var(--space-12);
+  padding-top: var(--space-8);
+}
+
+/* PR #32: the Demo environment note and the Team member card stay together at the bottom */
+.footer {
+  display: flex;
+  flex-direction: column;
   margin-top: auto;
-  padding-top: var(--space-16);
-  border-top: var(--stroke-default) solid var(--color-shell-border);
 }
 
 .avatar {
@@ -407,7 +412,6 @@
 }
 
 .railAvatar {
-  margin-top: auto;
   flex: none;
 }
 

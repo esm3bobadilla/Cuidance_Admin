@@ -80,7 +80,7 @@ export function ProfilePanel() {
           <div className={styles.identityText}>
             <p className={styles.name}>{me.name}</p>
             {me.role && <p className={styles.muted}>{me.role}</p>}
-            <p className={styles.muted}>{me.status}</p>
+            {me.status && <p className={styles.muted}>{me.status}</p>}
           </div>
         </div>
 
@@ -108,7 +108,6 @@ export function ProfilePanel() {
             );
           })}
         </ul>
-        <p className={styles.note}>{copy.sampleNote}</p>
         <div className={styles.actions}>
           <button type="button" className={styles.textButton} disabled={unread === 0} onClick={() => markRead(notificationsSeed.map((item) => item.id))}>
             {copy.markAllRead}

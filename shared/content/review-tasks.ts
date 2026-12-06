@@ -37,8 +37,7 @@ export const reviewTasksCopy = {
     checklist: 'Review checklist',
     pending: 'To be confirmed by Team 03.',
   },
-  sampleDataNote: 'Sample data. Nothing here is connected to live content, and these screens are not part of participant testing.',
-  tableCaption: 'Review tasks (sample data)',
+  tableCaption: 'Review tasks',
   // PROVISIONAL state messages: the board marks Empty and Loading as provisional
   states: {
     loading: 'Loading review tasks…',

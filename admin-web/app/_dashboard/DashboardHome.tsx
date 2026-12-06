@@ -82,7 +82,6 @@ export function DashboardGlance() {
               <div className={styles.cardMore}>
                 <p className={styles.cardDetail}>{card.detail}</p>
                 {card.key === 'review' && products > 0 && <p className={styles.cardDetail}>{glanceDemoCopy.productsAwaiting(products)}</p>}
-                {card.demo && <span className={styles.sample}>{glanceDemoCopy.badge}</span>}
               </div>
             </div>
           </li>
@@ -132,9 +131,7 @@ export function DashboardLiveStatus() {
         <h2 id="live-status-heading" className={styles.title}>
           {copy.liveTitle}
         </h2>
-        <span className={styles.sample}>{copy.sampleBadge}</span>
       </div>
-      <p className={styles.note}>{copy.liveNote}</p>
       <ul className={styles.live}>
         {liveStatus.map((row) => (
           <li key={row.key} className={styles.liveRow}>
@@ -144,11 +141,11 @@ export function DashboardLiveStatus() {
                 {row.name}
                 <span className={styles.liveState}>
                   <CuIcon name="live" size={14} />
-                  {copy.liveStateLabel(row.state)}
+                  {row.state}
                 </span>
               </span>
               <span className={styles.activityMeta}>{row.detail(liveReadyCount(demo.live, row.key === 'app' ? 'app' : 'website'))}</span>
-              {/* Phase 2 PR 1: the static preview (sample data, nothing is published) */}
+              {/* Phase 2 PR 1: the static preview (nothing is published) */}
               <a className={styles.livePending} href={`${base}${adminScreens[row.screen].path}`}>
                 <CuIcon name="arrowR" size={14} />
                 {copy.livePreviewLink(row.name)}
@@ -168,7 +165,6 @@ export function DashboardActivity() {
         <h2 id="activity-heading" className={styles.title}>
           {copy.activityTitle}
         </h2>
-        <p className={styles.note}>{copy.activityNote}</p>
       </div>
       <ul className={styles.activity}>
         {recentActivity.map((row) => (

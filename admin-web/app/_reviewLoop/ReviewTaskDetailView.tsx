@@ -36,7 +36,7 @@ export type TaskDetailState = 'ready' | 'loading' | 'error' | 'unavailable' | 's
 export function ReviewTaskDetailView({ taskId, state }: { taskId: string; state: TaskDetailState }) {
   const task = useReviewTasks().find((item) => item.id === taskId);
   // Phase A2: the sample task pages (/review-tasks/seed-N/) never show sample tasks beside real data
-  if (isSupabaseMode) return <TaskDetail task={undefined} state="unavailable" options={{ ...sampleOptions, note: supabaseModeCopy.dataNote }} />;
+  if (isSupabaseMode) return <TaskDetail task={undefined} state="unavailable" options={sampleOptions} />;
   return <TaskDetail task={task} state={state} options={sampleOptions} />;
 }
 
@@ -45,7 +45,6 @@ export function ReviewTaskDetailView({ taskId, state }: { taskId: string; state:
  * sampleOptions, so its screen and behavior are exactly the Week 11 ones.
  */
 export type DecisionOptions = {
-  note: string;
   reviewingAs: string;
   historyEmpty: string;
   // Saves the decision. Sample mode answers at once; Supabase mode waits for the database.
@@ -58,7 +57,6 @@ export type DecisionOptions = {
 };
 
 const sampleOptions: DecisionOptions = {
-  note: copy.sampleDataNote,
   reviewingAs: copy.decision.reviewingAs(placeholderReviewer),
   historyEmpty: copy.history.empty,
   save: (task, decision, note) =>
@@ -73,7 +71,6 @@ export function TaskDetail({ task, state, options }: { task: ReviewTask | undefi
     const panelState = state === 'loading' || state === 'error' ? state : 'empty';
     return (
       <div className={styles.view} aria-busy={state === 'loading'}>
-        <p className="note">{options.note}</p>
         <ReviewStatePanel state={panelState} messages={copy.states} emptyActionHref={reviewTasksHref} />
       </div>
     );
@@ -81,7 +78,6 @@ export function TaskDetail({ task, state, options }: { task: ReviewTask | undefi
 
   return (
     <div className={styles.view}>
-      <p className="note">{options.note}</p>
       <div className={styles.body}>
         <TaskSummary task={task} historyEmpty={options.historyEmpty} />
         <DecisionPanel task={task} preview={state === 'ready' ? undefined : state} options={options} />

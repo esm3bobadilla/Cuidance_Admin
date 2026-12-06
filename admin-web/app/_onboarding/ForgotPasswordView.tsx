@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
+import { demoModeCopy } from '../../../shared/content/demo-mode';
 import { adminScreens } from '../../../shared/content/admin-web-screens';
 import { forgotPasswordCopy as copy } from '../../../shared/content/sign-in';
 import { supabaseModeCopy } from '../../../shared/content/supabase-mode';
@@ -94,6 +95,8 @@ export function ForgotPasswordView() {
           </ButtonLink>
         </div>
       </form>
+      {/* PR #32: the one quiet Demo environment note on pages without the sidebar */}
+      {!isSupabaseMode && <p className={styles.notice}>{demoModeCopy.label}</p>}
     </SetupFrame>
   );
 }

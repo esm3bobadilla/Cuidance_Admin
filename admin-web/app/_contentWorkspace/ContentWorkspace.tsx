@@ -290,7 +290,6 @@ export function ContentWorkspace() {
         onClose={closeEditor}
         eyebrow={copy.editor.eyebrow}
         title={copy.editor.title}
-        description={copy.editor.description}
         footer={
           <>
             <Button onClick={() => save(false)}>{copy.editor.saveDraft}</Button>

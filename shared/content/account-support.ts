@@ -29,7 +29,6 @@ export type SupportRequest = {
 };
 
 export const accountSupportCopy = {
-  sampleDataNote: 'Sample data. Nothing here is connected to live content, and these screens are not part of participant testing.',
   searchLabel: 'Search requests',
   searchPlaceholder: 'Search by ticket ID or masked email (e.g. u***@mail.com)',
   statusLabel: 'Status',
@@ -37,7 +36,7 @@ export const accountSupportCopy = {
   typeLabel: 'Request type',
   allTypes: 'All request types',
   requests: (n: number) => `${n} ${n === 1 ? 'request' : 'requests'}`,
-  tableCaption: 'Account support requests (sample data)',
+  tableCaption: 'Account support requests',
   columns: { ticket: 'Ticket ID', requestType: 'Request type', userReference: 'User reference', status: 'Status', assignedTo: 'Assigned to', updated: 'Last updated' },
   detail: {
     heading: 'Request details',

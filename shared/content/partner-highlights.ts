@@ -32,13 +32,12 @@ export type PartnerHighlight = {
 };
 
 export const partnerHighlightsCopy = {
-  sampleDataNote: 'Sample data. Nothing here is connected to live content, and these screens are not part of participant testing.',
   // Hi-fi banner
   bannerTitle: 'Partner content must remain visibly separate from neutral guidance.',
   bannerText: 'Use clear labels (Partner content or Sponsored) and follow placement and disclosure guidelines.',
   searchLabel: 'Search partner content',
   searchPlaceholder: 'Search content or partners…',
-  tableCaption: 'Partner highlights (sample data)',
+  tableCaption: 'Partner highlights',
   columns: { title: 'Content title', partner: 'Partner', placement: 'Placement', disclosureType: 'Disclosure type', status: 'Review status', updated: 'Last updated' },
   count: (shown: number, total: number) => (shown === 0 ? `0 of ${total} items` : `1–${shown} of ${total} items`),
   detail: {

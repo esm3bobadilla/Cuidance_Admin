@@ -12,7 +12,6 @@ export const entryCopy = {
   // Large display line from the Sign-in Entry reference
   headline: 'Support clearer, safer guidance.',
   body: 'Review educational content, sources, claims and partner material in one thoughtful workspace, so Cuidance guidance stays accurate, consistent and safe.',
-  notice: 'Prototype only. Sign-in isn’t connected yet: nothing is checked, saved or sent.',
 };
 
 export const signInCopy = {
@@ -46,7 +45,7 @@ export const forgotPasswordCopy = {
   email: 'Email',
   submit: 'Send reset link',
   back: 'Back to sign in',
-  sampleSent: 'Sample mode: no email is sent. Ask an Admin on your team to help you get back in.',
+  sampleSent: 'Ask an Admin on your team to help you get back in.',
   errors: {
     emailMissing: 'Enter your email.',
     emailInvalid: 'Enter a valid email address, like name@example.com.',

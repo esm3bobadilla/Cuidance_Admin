@@ -10,7 +10,7 @@ export const metadata = screenMetadata('content-metrics');
 export default function Page() {
   return (
     <main className="shell">
-      <HeroBanner eyebrow={copy.heroEyebrow} title={copy.heroTitle} description={copy.heroSubtitle} image={heroMetrics} {...packageHeroFrame} />
+      <HeroBanner title={copy.heroTitle} description={copy.heroSubtitle} image={heroMetrics} {...packageHeroFrame} />
       <MetricsOverview />
     </main>
   );

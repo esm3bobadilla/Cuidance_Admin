@@ -914,7 +914,6 @@ export const productLibraryCopy = {
   title: 'Product Library',
   description:
     'Keep product records accurate: ingredients, claims, safety notes, images and the guidance they support. Product information only, with no pricing or orders.',
-  sampleNote: 'Sample data. Records, images and links stay on this page and are not saved.',
   newProduct: 'New product',
   accessLabel: 'Your access to product records',
   recordsTitle: 'Product records',
@@ -941,7 +940,7 @@ export const productLibraryCopy = {
   },
   summary: (shown: number, total: number) => `Showing ${shown} of ${total} products`,
   reset: 'Reset search and filters',
-  cardsLabel: 'Product records (sample data)',
+  cardsLabel: 'Product records',
   card: {
     view: 'View',
     noImage: 'No image yet',

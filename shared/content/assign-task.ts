@@ -14,7 +14,6 @@ export const assignTaskCopy = {
   drawer: {
     eyebrow: 'Review workspace',
     title: 'Assign a review task',
-    description: 'Sample mode: the task stays on this page and is not saved.',
     taskName: 'Task name',
     taskNameError: 'Add a task name.',
     contentItem: 'Content item',
@@ -34,14 +33,13 @@ export const assignTaskCopy = {
   },
   sent: {
     title: 'Assigned in this session',
-    note: 'Sample data. These tasks are not saved and disappear when you reload.',
-    caption: 'Tasks sent from this page (sample data)',
+    caption: 'Tasks sent from this page',
     reassign: 'Reassign',
     reassignTo: (task: string) => `Reassign ${task} to`,
     cannotReassign: 'Only the person who sent this task, an Admin or a Super Admin can reassign it.',
     columns: { task: 'Task', content: 'Content', reviewer: 'Reviewer', sentBy: 'Sent by', priority: 'Priority' },
-    assigned: (task: string, who: string) => `Assigned ${task} to ${who}. Sample mode, not saved.`,
-    reassigned: (task: string, who: string) => `Reassigned ${task} to ${who}. Sample mode, not saved.`,
+    assigned: (task: string, who: string) => `Assigned ${task} to ${who}.`,
+    reassigned: (task: string, who: string) => `Reassigned ${task} to ${who}.`,
   },
 };
 

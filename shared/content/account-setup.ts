@@ -46,7 +46,6 @@ export const accountSetupCopy = {
   success: {
     title: 'Account created',
     body: (name: string, role: string, workspace: string) => `Welcome, ${name}. Your ${role} access to ${workspace} is ready.`,
-    note: 'Prototype only: this account exists in this browser tab only. Nothing was saved or sent.',
     goToReviewTasks: 'Go to Review Tasks',
   },
   missing: {
@@ -54,8 +53,8 @@ export const accountSetupCopy = {
     body: 'Account setup starts from an accepted invitation.',
     action: 'Go to your invitation',
   },
-  reset: 'Reset sample data',
-  resetHelp: 'Clears the invitation and account setup in this browser tab.',
+  reset: 'Start over',
+  resetHelp: 'Clears the invitation and account setup.',
   noScript: 'Turn on JavaScript to set up your account.',
   // PROVISIONAL state messages
   states: {

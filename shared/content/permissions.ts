@@ -169,8 +169,8 @@ export const permissionSummary: Record<AdminRoleId, string[]> = {
     'Assign reviews to Admins and Team Members',
     'Review assigned content (never their own)',
     'Approve and archive product records',
-    'Send and schedule email (sample only until an email provider is approved)',
-    'Approve, publish and archive App and Website updates (sample only)',
+    'Send and schedule email',
+    'Approve, publish and archive App and Website updates',
     'View metrics',
   ],
   admin: [
@@ -179,8 +179,8 @@ export const permissionSummary: Record<AdminRoleId, string[]> = {
     'Assign reviews to Admins and Team Members',
     'Review assigned content (never their own)',
     'Approve and archive product records',
-    'Send and schedule email (sample only until an email provider is approved)',
-    'Approve, publish and archive App and Website updates (sample only)',
+    'Send and schedule email',
+    'Approve, publish and archive App and Website updates',
     'View metrics',
   ],
   team_member: [

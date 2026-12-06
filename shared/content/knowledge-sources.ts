@@ -26,10 +26,9 @@ export type KnowledgeSource = {
 };
 
 export const knowledgeSourcesCopy = {
-  sampleDataNote: 'Sample data. Nothing here is connected to live content, and these screens are not part of participant testing.',
   searchLabel: 'Search sources',
   searchPlaceholder: 'Search sources by title, type, or content area…',
-  tableCaption: 'Knowledge sources (sample data)',
+  tableCaption: 'Knowledge sources',
   columns: { title: 'Title', sourceType: 'Source type', contentAreas: 'Content areas', status: 'Review status', lastReviewed: 'Last reviewed', owner: 'Owner' },
   count: (shown: number, total: number) => (shown === 0 ? `0 of ${total} sources` : `1–${shown} of ${total} sources`),
   detail: {

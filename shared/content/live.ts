@@ -47,7 +47,7 @@ export const liveCurrent: Record<LiveSurface, { headline: string; facts: { label
   app: {
     headline: 'Beauty guidance that fits you.',
     facts: [
-      { label: 'Version', value: '2.4.0 (sample)' },
+      { label: 'Version', value: '2.4.0' },
       { label: 'Last update', value: 'Nov 12 by Team member C' },
       { label: 'Platforms', value: 'iOS and Android' },
     ],
@@ -55,7 +55,7 @@ export const liveCurrent: Record<LiveSurface, { headline: string; facts: { label
   website: {
     headline: 'Thoughtful guidance for everyday care.',
     facts: [
-      { label: 'Address', value: 'Brand Website (sample)' },
+      { label: 'Address', value: 'Brand Website' },
       { label: 'Last publish', value: 'Nov 11 by Team member B' },
       { label: 'Pages', value: 'Home, About Cuidance, Explore, What’s new, News & Articles, Download App' },
     ],
@@ -141,7 +141,7 @@ export const liveUpdatesSeed: LiveUpdate[] = [
     updated: 'Nov 12',
     changeNote: '',
     history: [
-      { what: 'Published (sample)', whoId: 'm-c', when: 'Nov 12' },
+      { what: 'Published', whoId: 'm-c', when: 'Nov 12' },
       { what: 'Approved', whoId: 'm-c', when: 'Nov 11' },
     ],
   },
@@ -237,7 +237,7 @@ export const liveUpdatesSeed: LiveUpdate[] = [
     updated: 'Nov 11',
     changeNote: '',
     history: [
-      { what: 'Published (sample)', whoId: 'm-b', when: 'Nov 11' },
+      { what: 'Published', whoId: 'm-b', when: 'Nov 11' },
       { what: 'Approved', whoId: 'm-b', when: 'Nov 10' },
     ],
   },
@@ -268,24 +268,24 @@ export const liveCopy = {
   },
   accessLabel: 'Your access to Live updates',
   roleNote: {
-    super_admin: 'As a Super Admin, you can prepare, approve and archive updates. Publishing is unavailable in demo mode.',
-    admin: 'As an Admin, you can prepare, approve and archive updates. Publishing is unavailable in demo mode.',
+    super_admin: 'As a Super Admin, you can prepare, approve and archive updates. Publishing is turned off.',
+    admin: 'As an Admin, you can prepare, approve and archive updates. Publishing is turned off.',
     team_member: 'As a Team Member, you can view previews, prepare updates, edit your own and submit them for review.',
   },
   prepare: 'Prepare update',
   preview: {
     heading: 'Current preview',
     stateLabel: 'Preview',
-    current: 'Current (live, sample)',
+    current: 'Current (live)',
     next: 'With updates ready to publish',
     unavailable: 'Preview unavailable',
     showing: (title: string) => `Previewing "${title}". Not live.`,
     backToCurrent: 'Back to current preview',
-    liveBadge: { app: 'Live (sample)', website: 'Published (sample)' },
+    liveBadge: { app: 'Live', website: 'Published' },
     phoneLabel: 'Smartphone showing the Cuidance App (static preview)',
     phoneAlt: 'Cuidance App welcome screen: Beauty guidance that fits you, with a Create account button',
     // Brand Website: the Team 03 prototype, shown inside Admin Web (sample, not live)
-    siteFrameTitle: 'Cuidance Brand Website (interactive preview, sample)',
+    siteFrameTitle: 'Cuidance Brand Website (interactive preview)',
     openPrototype: 'Open the Brand Website preview',
     openPrototypeNew: '(opens in a new tab)',
     unavailableTitle: 'This preview is unavailable.',
@@ -293,8 +293,8 @@ export const liveCopy = {
     openFull: 'Open full-size preview',
     fullTitle: { app: 'Cuidance App preview', website: 'Brand Website preview' },
     fullNote: {
-      app: 'Static preview inside Admin Web. Demo mode: nothing here is live.',
-      website: 'Brand Website preview inside Admin Web. Use the site’s own menu and links to move between pages. Demo mode: nothing here is live.',
+      app: 'Static preview inside Admin Web.',
+      website: 'Brand Website preview inside Admin Web. Use the site’s own menu and links to move between pages.',
     },
     deviceLabel: 'Preview width',
     devices: { desktop: 'Desktop', tablet: 'Tablet', mobile: 'Mobile' },
@@ -357,13 +357,13 @@ export const liveCopy = {
     approve: 'Approve',
     requestChanges: 'Request changes',
     publish: 'Publish',
-    publishUnavailable: 'Publish (unavailable in demo mode)',
+    publishUnavailable: 'Publish (turned off)',
     archive: 'Archive',
     viewPreview: 'View preview',
     cancel: 'Cancel',
   },
   notes: {
-    publishOff: 'Publishing unavailable in demo mode: nothing is pushed to the app or published to the website. Approved updates wait here as Ready to publish.',
+    publishOff: 'Publishing is turned off. Approved updates wait here as Ready to publish.',
     team: 'Approval, publishing and archiving are for Admins and Super Admins.',
     notOwner: (owner: string) => `Team Members edit their own updates. ${owner} prepared this one.`,
     ownContent: 'You prepared this update, so another Admin or Super Admin approves it.',
@@ -374,7 +374,7 @@ export const liveCopy = {
   done: {
     saved: (title: string) => `"${title}" saved as a draft.`,
     submitted: (title: string) => `"${title}" submitted for review.`,
-    approved: (title: string) => `"${title}" approved. It is ready to publish once publishing is connected.`,
+    approved: (title: string) => `"${title}" approved and ready to publish.`,
     changes: (owner: string) => `Changes requested. ${owner} can update it and resubmit.`,
     archived: (title: string) => `"${title}" archived.`,
   },

@@ -37,7 +37,7 @@ describe('Live: publishing stays unavailable', () => {
   });
   it('is listed for Admins on ready updates but always refused', () => {
     assert.ok(liveActions(superAdmin, update('a2')).includes('publish'));
-    assert.throws(() => applyLiveAction(superAdmin, update('a2'), 'publish'), /unavailable in demo mode/);
+    assert.throws(() => applyLiveAction(superAdmin, update('a2'), 'publish'), /Publishing is turned off/);
   });
 });
 

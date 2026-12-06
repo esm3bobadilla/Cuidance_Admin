@@ -45,7 +45,6 @@ export function LiveReviewTaskDetail() {
   }, [title]);
 
   const options: DecisionOptions = {
-    note: supabaseModeCopy.dataNote,
     reviewingAs: supabaseModeCopy.detail.reviewingAs(me.name ?? ''),
     historyEmpty: supabaseModeCopy.detail.historyEmpty,
     save: (current, decision, note) => {

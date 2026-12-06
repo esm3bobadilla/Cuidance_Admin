@@ -134,7 +134,6 @@ export function ClaimsReviewView({ state }: { state: ReviewViewState }) {
 
   return (
     <div className={styles.view}>
-      <p className="note">{copy.sampleDataNote}</p>
 
       <noscript>
         <style>{`.${styles.tabs}, .${styles.filters} { display: none !important; }`}</style>

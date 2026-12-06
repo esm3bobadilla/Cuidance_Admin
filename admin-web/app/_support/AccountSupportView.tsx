@@ -38,7 +38,6 @@ export function AccountSupportView({ state }: { state: ReviewViewState }) {
 
   return (
     <div className={styles.view}>
-      <p className="note">{copy.sampleDataNote}</p>
       <noscript>
         <style>{`.${styles.toolbar} { display: none !important; }`}</style>
       </noscript>

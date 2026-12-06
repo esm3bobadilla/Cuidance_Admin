@@ -6,25 +6,33 @@ import { resetDemo } from '../../app/_data/demoStore';
 import { Dialog } from '../overlay/Dialog';
 import { Button } from '../ui/Button';
 import { CuIcon } from '../ui/CuIcon';
-import styles from './DemoBanner.module.css';
+import styles from './EnvironmentNote.module.css';
 
-// Compact Demo mode banner (Phase 2 PR 2), the same on Product Library, Email, Live and the
-// Dashboard. Reset demo data asks for confirmation first, and the result is announced.
-export function DemoBanner({ imagesNote = false }: { imagesNote?: boolean }) {
+// PR #32 (Team 03, Dec 6, 2026): the one place Admin Web says it is a demo. It sits in the
+// sidebar above the Team member card, with Reset demo data as a small secondary action
+// (asks for confirmation first; the result is announced). The rail shows the icon only.
+export function EnvironmentNote({ compact = false }: { compact?: boolean }) {
   const [confirming, setConfirming] = useState(false);
   const [status, setStatus] = useState('');
-  return (
-    <div className={styles.banner} role="note" aria-label={copy.label}>
-      <p className={styles.text}>
-        <span className={styles.label}>
-          <CuIcon name="live" size={14} /> {copy.label}
-        </span>{' '}
-        {copy.message}
-        {imagesNote && ` ${copy.imagesNote}`}
+
+  if (compact) {
+    return (
+      <p className={styles.compact} title={copy.label}>
+        <CuIcon name="live" size={16} color="var(--color-shell-ink-muted)" />
+        <span className="visually-hidden">{copy.label}</span>
       </p>
-      <Button variant="ghost" onClick={() => setConfirming(true)} aria-haspopup="dialog">
+    );
+  }
+
+  return (
+    <section className={styles.note} aria-label={copy.label}>
+      <p className={styles.label}>
+        <CuIcon name="live" size={14} color="var(--color-shell-ink-muted)" />
+        {copy.label}
+      </p>
+      <button type="button" className={styles.reset} onClick={() => setConfirming(true)} aria-haspopup="dialog">
         {copy.reset}
-      </Button>
+      </button>
       <p role="status" className={styles.status}>
         {status}
       </p>
@@ -50,6 +58,6 @@ export function DemoBanner({ imagesNote = false }: { imagesNote?: boolean }) {
       >
         <p>{copy.resetDialog.body}</p>
       </Dialog>
-    </div>
+    </section>
   );
 }

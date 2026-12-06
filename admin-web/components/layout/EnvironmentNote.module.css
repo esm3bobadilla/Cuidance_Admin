@@ -1,0 +1,63 @@
+/* PR #32: the quiet Demo environment note in the sidebar. Text and an icon say it, not color.
+   Muted shell ink on the dark green sidebar, so it never competes with navigation. Tokens only. */
+.note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-8);
+  padding-top: var(--space-16);
+  border-top: var(--stroke-default) solid var(--color-shell-border);
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  font: var(--type-caption);
+  color: var(--color-shell-ink-muted);
+}
+
+/* Small secondary action, the same treatment as Sign out: underlined, 44 px target */
+.reset {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch-target);
+  margin-left: calc(var(--space-8) * -1);
+  padding: 0 var(--space-8);
+  border: 0;
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--color-shell-ink-muted);
+  font: var(--type-caption);
+  text-decoration: underline;
+  text-underline-offset: var(--space-4);
+  cursor: pointer;
+}
+
+.reset:hover {
+  background: var(--color-shell-raised);
+  color: var(--color-shell-ink);
+}
+
+.status {
+  flex-basis: 100%;
+  font: var(--type-caption);
+  color: var(--color-shell-ink);
+}
+
+.status:empty {
+  /* Empty live region: kept for screen readers (so its first message is announced) but takes no space */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Icon rail: the icon only, named for screen readers and shown as a tooltip */
+.compact {
+  display: inline-flex;
+  justify-content: center;
+  margin-top: auto;
+  padding: var(--space-8) 0 var(--space-4);
+}

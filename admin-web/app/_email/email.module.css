@@ -423,16 +423,6 @@
   background: var(--color-surface);
 }
 
-/* Marks the preview as sample content (not part of the email itself) */
-.sampleTag {
-  align-self: flex-end;
-  padding: 0 var(--space-8);
-  border: var(--stroke-default) solid var(--color-border-strong);
-  border-radius: var(--radius-pill);
-  font: var(--type-data-small);
-  color: var(--color-ink-muted);
-}
-
 .messageEyebrow {
   font: var(--type-eyebrow);
   letter-spacing: var(--type-eyebrow-tracking);

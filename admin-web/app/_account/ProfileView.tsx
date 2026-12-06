@@ -45,7 +45,7 @@ export function ProfileView() {
             <span className={styles.profileText}>
               <span className={styles.profileName}>{shownName}</span>
               <span className={styles.note}>{me.adminRole ? roleNames[me.adminRole] : me.role}</span>
-              <span className={styles.note}>{me.status}</span>
+              {me.status && <span className={styles.note}>{me.status}</span>}
             </span>
             <img className={styles.profileArt} src={profileCard.src} width={144} height={96} alt="" />
           </div>
@@ -106,7 +106,6 @@ export function ProfileView() {
           <h2 id="profile-activity" className={styles.title}>
             {copy.activityTitle}
           </h2>
-          <p className={styles.note}>{copy.activityNote}</p>
         </div>
         <ul className={styles.list}>
           {copy.activity.map((a) => (
@@ -128,7 +127,6 @@ export function ProfileView() {
         }}
         eyebrow={copy.cardEyebrow}
         title={copy.editTitle}
-        description={copy.editDescription}
         footer={
           <>
             <Button onClick={() => setEditOpen(false)}>{copy.cancel}</Button>

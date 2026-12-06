@@ -15,16 +15,12 @@ export const dashboardHomeCopy = {
   greeting: { morning: 'Good morning', afternoon: 'Good afternoon', evening: 'Good evening', fallback: 'Welcome back' },
   subtitle: 'Guidance that helps beauty feel clearer.',
   glanceTitle: 'Today at a glance',
-  sampleBadge: 'Sample data',
   quickWorkTitle: 'Quick work',
   quickWorkNote: (role: string) => `Shortcuts for ${role}`,
   liveTitle: 'Live status',
-  liveNote: 'Sample status for layout review. Not connected to the Cuidance App or Brand Website.',
-  liveStateLabel: (state: string) => `${state} (sample)`,
   // Phase 2 PR 1: the static Live previews exist, so the rows link to them
   livePreviewLink: (name: string) => `Open the ${name} preview`,
   activityTitle: 'Recent activity',
-  activityNote: 'Sample data. Not connected to live activity.',
 };
 
 // Phase 2 PR 2: the Email, App and Website numbers come from the demo (this browser
@@ -39,14 +35,13 @@ export type GlanceCard = {
 
 export const glanceCards: GlanceCard[] = [
   { key: 'review', label: 'Items for review', detail: 'Open tasks in the review queue', demo: false },
-  { key: 'email', label: 'Scheduled communication', detail: 'Demo mode: not sent for real', demo: true },
-  { key: 'app', label: 'App updates ready', detail: 'Publishing unavailable in demo mode', demo: true },
-  { key: 'web', label: 'Website updates ready', detail: 'Publishing unavailable in demo mode', demo: true },
+  { key: 'email', label: 'Scheduled communication', detail: 'Scheduled in Email', demo: true },
+  { key: 'app', label: 'App updates ready', detail: 'Approved and ready to publish', demo: true },
+  { key: 'web', label: 'Website updates ready', detail: 'Approved and ready to publish', demo: true },
 ];
 
 export const glanceDemoCopy = {
-  badge: 'Demo data',
-  productsAwaiting: (n: number) => (n === 1 ? 'Plus 1 product record awaiting approval (demo)' : `Plus ${n} product records awaiting approval (demo)`),
+  productsAwaiting: (n: number) => (n === 1 ? 'Plus 1 product record awaiting approval' : `Plus ${n} product records awaiting approval`),
 };
 
 export type QuickLink = {
@@ -77,6 +72,6 @@ export const recentActivity = [
 // Live status (approved prototype). Sample values only: Live publishing and previews are
 // deferred, so these rows link nowhere.
 export const liveStatus = [
-  { key: 'app', screen: 'live-app' as AdminScreenId, name: 'Cuidance App', state: 'Live', detail: (ready: number) => `iOS and Android · v2.4.0 · ${ready} ${ready === 1 ? 'update' : 'updates'} ready (demo)`, icon: 'phone' as CuIconName },
-  { key: 'web', screen: 'live-website' as AdminScreenId, name: 'Brand Website', state: 'Live', detail: (ready: number) => `Homepage and care guides · ${ready} awaiting publish (demo)`, icon: 'web' as CuIconName },
+  { key: 'app', screen: 'live-app' as AdminScreenId, name: 'Cuidance App', state: 'Live', detail: (ready: number) => `iOS and Android · v2.4.0 · ${ready} ${ready === 1 ? 'update' : 'updates'} ready`, icon: 'phone' as CuIconName },
+  { key: 'web', screen: 'live-website' as AdminScreenId, name: 'Brand Website', state: 'Live', detail: (ready: number) => `Homepage and care guides · ${ready} awaiting publish`, icon: 'web' as CuIconName },
 ];

@@ -85,7 +85,6 @@ export function AssignTask({ children }: { children: ReactNode }) {
           <h2 id="sent-heading" className={styles.title}>
             {copy.sent.title}
           </h2>
-          <p className="note">{copy.sent.note}</p>
         </div>
         <DataTable
           caption={copy.sent.caption}
@@ -145,7 +144,6 @@ export function AssignTask({ children }: { children: ReactNode }) {
         onClose={close}
         eyebrow={copy.drawer.eyebrow}
         title={copy.drawer.title}
-        description={copy.drawer.description}
         footer={
           <>
             <Button onClick={close}>{copy.drawer.cancel}</Button>

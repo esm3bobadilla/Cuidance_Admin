@@ -31,7 +31,6 @@ export type CommercialItem = {
 };
 
 export const commercialCopy = {
-  sampleDataNote: 'Sample data. Nothing here is connected to live content, and these screens are not part of participant testing.',
   // Approved rule wording: CLAUDE.md and the Partner Highlights hi-fi banner
   bannerTitle: 'Partner content must remain visibly separate from neutral guidance.',
   bannerText: 'Commercial content must be clearly labeled and kept separate from guidance. Use clear labels (Partner content or Sponsored) and follow placement and disclosure guidelines.',
@@ -39,7 +38,7 @@ export const commercialCopy = {
   searchPlaceholder: 'Search titles, labels, or screens…',
   labelFilter: 'Label',
   allLabels: 'All labels',
-  tableCaption: 'Commercially labeled content (sample data)',
+  tableCaption: 'Commercially labeled content',
   columns: { title: 'Content title', label: 'Label', screen: 'Appears on', disclosure: 'Disclosure', status: 'Status', updated: 'Last updated' },
   count: (shown: number, total: number) => (shown === 0 ? `0 of ${total} items` : `1–${shown} of ${total} items`),
   detail: {

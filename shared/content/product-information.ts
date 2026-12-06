@@ -44,10 +44,9 @@ export type ProductRecord = {
 
 export const productInformationCopy = {
   eyebrow: 'Internal tool',
-  sampleDataNote: 'Sample data. Nothing here is connected to live content, and these screens are not part of participant testing.',
   searchLabel: 'Search products',
   searchPlaceholder: 'Search products, brands, or keywords…',
-  tableCaption: 'Product information (sample data)',
+  tableCaption: 'Product information',
   columns: {
     name: 'Product name',
     brand: 'Brand',

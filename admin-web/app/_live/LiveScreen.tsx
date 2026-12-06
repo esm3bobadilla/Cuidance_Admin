@@ -14,7 +14,6 @@ import {
 import { can } from '../../../shared/content/permissions';
 import { memberName } from '../../../shared/content/team-roster';
 import appWelcome from '../../../shared/brand/live/app-welcome.jpg';
-import { DemoBanner } from '../../components/feedback/DemoBanner';
 import { StateMessage } from '../../components/feedback/StateMessage';
 import { Select } from '../../components/forms/Select';
 import { TextInput } from '../../components/forms/TextInput';
@@ -333,7 +332,6 @@ export function LiveScreen({ surface, state = 'ready' }: { surface: LiveSurface;
           ))}
         </ul>
       </nav>
-      <DemoBanner />
       {failed && (
         <p className={styles.actionNote} role="alert">
           {failed}

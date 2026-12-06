@@ -57,13 +57,12 @@ const D = { name: 'Reviewer D', initials: 'RD' };
 
 export const claimsCopy = {
   eyebrow: 'Internal tool',
-  sampleDataNote: 'Sample data. Nothing here is connected to live content, and these screens are not part of participant testing.',
   tabsLabel: 'Review lists',
   areaLabel: 'Content area',
   allAreas: 'All content areas',
   searchLabel: 'Search items',
   searchPlaceholder: 'Search items…',
-  tableCaption: 'Claims and safety review items (sample data)',
+  tableCaption: 'Claims and safety review items',
   columns: {
     item: 'Item',
     contentArea: 'Content area',
