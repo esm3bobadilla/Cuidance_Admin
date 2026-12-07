@@ -20,6 +20,12 @@
   color: var(--color-ink-muted);
 }
 
+/* The Content / Product Library switcher sits on its own row under the heading */
+.libraryNav {
+  flex-basis: 100%;
+  min-width: 0;
+}
+
 .buttonIcon {
   display: inline-flex;
   align-items: center;
