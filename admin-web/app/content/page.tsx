@@ -15,9 +15,7 @@ export default function Page() {
   return (
     <main className="shell">
       <HeroBanner title={copy.heroTitle} description={copy.heroSubtitle} image={heroContent} anchorArt={{ artStart: 0.45 }} />
-      <ContentNav current="content" />
-      <p className="note">{copy.sampleNote}</p>
-      <ContentWorkspace />
+      <ContentWorkspace nav={<ContentNav current="content" />} />
     </main>
   );
 }

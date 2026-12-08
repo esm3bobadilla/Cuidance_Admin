@@ -1,10 +1,11 @@
 'use client';
 
 import { useRef, useState, type FormEvent } from 'react';
+import { demoModeCopy } from '../../../shared/content/demo-mode';
 import { accountSetupCopy as copy } from '../../../shared/content/account-setup';
 import { roleFor } from '../../../shared/content/admin-roles';
 import { adminScreens } from '../../../shared/content/admin-web-screens';
-import { defaultInvitationId, invitationsSeed, prototypeNotice } from '../../../shared/content/invitation';
+import { defaultInvitationId, invitationsSeed } from '../../../shared/content/invitation';
 import { uiSymbols } from '../../../shared/content/ui-symbols';
 import {
   passwordRequirements,
@@ -136,7 +137,7 @@ function SampleAccountSetup({ preview }: { preview?: SetupPreview }) {
             </span>
             {copy.success.body(createdName, role.name, invitation.workspace)}
           </p>
-          <p className={styles.notice}>{copy.success.note}</p>
+          <p className={styles.notice}>{demoModeCopy.label}</p>
           <div className={styles.actions}>
             <ButtonLink variant="primary" href={reviewTasksHref}>
               {copy.success.goToReviewTasks}
@@ -236,7 +237,7 @@ function SampleAccountSetup({ preview }: { preview?: SetupPreview }) {
               onChange={(event) => set('confirm')(event.target.value)}
             />
 
-            <p className={styles.notice}>{prototypeNotice}</p>
+            <p className={styles.notice}>{demoModeCopy.label}</p>
             {(submitFailed || preview === 'submit-error') && (
               <p className={styles.problem} role="alert">
                 <span className={styles.problemIcon} aria-hidden="true">

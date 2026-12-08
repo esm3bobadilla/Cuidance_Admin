@@ -38,7 +38,6 @@ export type GuidanceRule = {
 };
 
 export const guidanceRulesCopy = {
-  sampleDataNote: 'Sample data. Nothing here is connected to live content, and these screens are not part of participant testing.',
   // Hi-fi banner and safety boundary wording
   banner: 'Rules are reviewed by people. Guidance explains what may be useful; it does not diagnose or make unquestionable automated judgments.',
   safetyBoundary: 'Guidance explains what may be useful; it does not diagnose or make unquestionable automated judgments.',
@@ -48,7 +47,7 @@ export const guidanceRulesCopy = {
   allCareAreas: 'All care areas',
   statusLabel: 'Status',
   allStatuses: 'All statuses',
-  tableCaption: 'Guidance rules (sample data)',
+  tableCaption: 'Guidance rules',
   columns: { name: 'Rule name', trigger: 'Trigger or answer', careArea: 'Care area', linkedGuidance: 'Linked guidance', status: 'Status', reviewer: 'Reviewer', updated: 'Last updated' },
   count: (shown: number, total: number) => (shown === 0 ? `0 of ${total} rules` : `1–${shown} of ${total} rules`),
   detail: {

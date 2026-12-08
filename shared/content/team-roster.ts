@@ -16,7 +16,7 @@ export type RosterMember = {
   active: boolean;
 };
 
-export const sampleWorkspaceName = 'Cuidance Content Team (sample)';
+export const sampleWorkspaceName = 'Cuidance Content Team';
 
 export const teamRoster: RosterMember[] = [
   { id: 'sample-me', name: 'Team member (you)', initials: 'TM', role: 'super_admin', status: 'Active', lastActive: 'Just now', active: true },

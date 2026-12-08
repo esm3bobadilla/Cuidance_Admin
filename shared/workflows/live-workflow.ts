@@ -51,7 +51,7 @@ const historyLabel: Record<keyof typeof next, string> = {
 };
 
 export function applyLiveAction<T extends LiveUpdate>(actor: Actor, u: T, action: Exclude<LiveAction, 'viewPreview' | 'edit'>, note = ''): T {
-  if (action === 'publish') throw new WorkflowError('Publishing is unavailable in demo mode.');
+  if (action === 'publish') throw new WorkflowError('Publishing is turned off.');
   if (!liveActions(actor, u).includes(action)) throw new WorkflowError(`"${action}" is not available for this update.`);
   if (action === 'requestChanges' && !note.trim()) throw new WorkflowError('A note is required to request changes.');
   return {

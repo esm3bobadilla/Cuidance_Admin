@@ -88,14 +88,13 @@ export const contentWorkspaceCopy = {
   searchPlaceholder: 'Search content by title or type',
   filter: 'Filter',
   filterCount: (n: number) => `Filter (${n})`,
-  tableCaption: 'Content items (sample data)',
+  tableCaption: 'Content items',
   columns: { title: 'Content', type: 'Type', status: 'Status', updated: 'Last updated' },
   partnerLabel: 'Partner',
   noResults: 'No content matches your search and filters.',
   clearAll: 'Clear search and filters',
   areasTitle: 'Browse by area',
   moreAreasTitle: 'More areas',
-  sampleNote: 'Sample data. Nothing here is saved or published, and these screens are not part of participant testing.',
   filterDrawer: {
     title: 'Filter content',
     eyebrow: 'Content workspace',
@@ -107,7 +106,6 @@ export const contentWorkspaceCopy = {
   editor: {
     title: 'New content',
     eyebrow: 'Content workspace',
-    description: 'Sample mode: your draft stays on this page and is not saved.',
     titleLabel: 'Title',
     titleError: 'Add a title.',
     typeLabel: 'Content type',
@@ -123,6 +121,6 @@ export const contentWorkspaceCopy = {
     send: 'Send for review',
     cancel: 'Cancel',
     savedDraft: (title: string) => `Draft saved on this page: ${title}.`,
-    sent: (title: string, who: string) => `Sent for review to ${who}: ${title}. Sample mode, not saved.`,
+    sent: (title: string, who: string) => `Sent for review to ${who}: ${title}.`,
   },
 };

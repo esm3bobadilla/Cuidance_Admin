@@ -34,8 +34,6 @@ export const reviewTaskDetailCopy = {
   fallbackTitle: 'Review task',
   description: 'Review this task, then approve it or request changes. Reviewers cannot publish content.',
   pageTitle: (item: string) => `${item} · Review Tasks · Cuidance Admin Web`,
-  sampleDataNote:
-    'Sample data. Decisions are kept in this browser tab only, and these screens are not part of participant testing.',
 
   summary: {
     heading: 'Task summary',
@@ -51,14 +49,14 @@ export const reviewTaskDetailCopy = {
 
   history: {
     heading: 'Decision history',
-    empty: 'No decisions recorded in this browser tab yet.',
+    empty: 'No decisions recorded yet.',
     entry: (decision: string, by: string, at: string) => `${decision} by ${by}, ${at}`,
     noNote: 'No note added.',
   },
 
   decision: {
     heading: 'Review decision',
-    reviewingAs: (reviewer: string) => `Reviewing as ${reviewer}. This is a placeholder until sign-in is connected.`,
+    reviewingAs: (reviewer: string) => `Reviewing as ${reviewer}.`,
     // From the approved roles policy (admin-roles.ts)
     policy: 'The assigned reviewer approves the item or requests changes, and never decides on their own content. Only a Super Admin or Admin publishes approved content.',
     legend: 'Decision',
@@ -86,8 +84,8 @@ export const reviewTaskDetailCopy = {
     status: (status: ReviewStatus) => `Status: ${status}`,
     note: 'Reviewer note',
     goToDashboard: 'Go to Dashboard',
-    reset: 'Reset sample data',
-    resetHelp: 'Clears every decision made in this browser tab and returns to the sample data.',
+    reset: 'Reset decisions',
+    resetHelp: 'Clears every decision made on this task list.',
   },
 
   // PROVISIONAL state messages: the board marks Empty and Loading as provisional

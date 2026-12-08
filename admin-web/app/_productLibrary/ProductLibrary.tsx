@@ -18,7 +18,6 @@ import {
 } from '../../../shared/content/product-categories';
 import catProduct from '../../../shared/brand/illustrations/content-categories/cat-product.webp';
 import emptyContent from '../../../shared/brand/illustrations/empty/empty-content.webp';
-import { DemoBanner } from '../../components/feedback/DemoBanner';
 import { StateMessage } from '../../components/feedback/StateMessage';
 import { Select } from '../../components/forms/Select';
 import { SearchField } from '../../components/forms/SearchField';
@@ -411,7 +410,6 @@ export function ProductLibrary({ state = 'ready' }: { state?: LibraryState }) {
 
   return (
     <>
-      <DemoBanner imagesNote />
       {saveNote && (
         <p className={styles.blockNote} role="alert">
           <CuIcon name="alert" size={16} /> {saveNote}
@@ -1012,6 +1010,7 @@ function ProductForm({ draft: d, setDraft, errors, setErrors, errorList, blocked
         <legend className={styles.legend}>{f.media}</legend>
         <UploadField
           id="pl-image"
+          note={demoModeCopy.imagesNote}
           label={f.mainImage}
           value={d.image}
           showErrors

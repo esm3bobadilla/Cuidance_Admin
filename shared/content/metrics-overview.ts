@@ -8,21 +8,20 @@ export type Kpi = { key: string; label: string; value: string; change: string; a
 export type MetricsTab = { id: 'app' | 'web' | 'comms'; label: string; source: string; kpis: Kpi[]; top: { label: string; share: number }[] };
 
 export const metricsOverviewCopy = {
-  heroEyebrow: 'Sample data · not connected',
   heroTitle: 'Metrics',
   heroSubtitle: 'View App, Website and Communication performance in one place.',
   tabsLabel: 'Metrics area',
   kpiLabel: 'Key numbers. Choose a card to see its trend.',
   chartTitle: (kpi: string) => `${kpi} over time`,
-  chartNote: (source: string) => `${source} · Last 8 weeks · Sample data`,
+  chartNote: (source: string) => `${source} · Last 8 weeks`,
   tableToggleShow: 'Show as table',
   tableToggleHide: 'Show as chart',
   week: (n: number) => `Week ${n}`,
   topTitle: 'Top-performing content',
-  topNote: 'Share of views · Sample data',
+  topNote: 'Share of views',
   columns: { week: 'Week', value: 'Value' },
   changeLabel: (change: string) => `${change} vs last period`,
-  banner: 'Sample numbers for layout review. They are not real analytics and are not connected to the Cuidance App, Website or email.',
+  banner: 'Illustrative numbers, not real analytics.',
 };
 
 const s = (...n: number[]) => n;
@@ -65,7 +64,7 @@ export const metricsTabs: MetricsTab[] = [
   {
     id: 'comms',
     label: 'Communication',
-    source: 'Email (not connected)',
+    source: 'Email',
     kpis: [
       { key: 'visits', label: 'Emails delivered', value: '2,140', change: '+3%', art: 'visits', series: s(250, 255, 260, 262, 266, 270, 274, 280) },
       { key: 'guidance', label: 'Open rate', value: '46%', change: '+2%', art: 'guidance', series: s(42, 43, 43, 44, 44, 45, 45, 46) },

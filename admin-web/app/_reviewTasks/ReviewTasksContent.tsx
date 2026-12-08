@@ -79,7 +79,6 @@ export function ReviewTasksContent({ state: preview }: { state: ReviewViewState 
 
   return (
     <div className={styles.view}>
-      <p className="note">{isSupabaseMode ? supabaseModeCopy.dataNote : copy.sampleDataNote}</p>
 
       <noscript>
         <style>{`.${styles.toolbar} { display: none !important; }`}</style>

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { adminScreens } from '../../../shared/content/admin-web-screens';
 import {
   contentWorkspaceCopy as copy,
@@ -41,7 +41,9 @@ const toggle = <T,>(list: T[], value: T) => (list.includes(value) ? list.filter(
 type Draft = { title: string; type: WorkspaceType; body: string; reviewer: string; priority: string; due: string };
 const emptyDraft: Draft = { title: '', type: 'Guidance', body: '', reviewer: '', priority: 'Medium', due: '' };
 
-export function ContentWorkspace() {
+// PR #32 polish: the page passes the Content / Product Library switcher (nav), shown under the
+// Content library heading and above the workspace.
+export function ContentWorkspace({ nav }: { nav?: ReactNode }) {
   const me = useIdentity();
   const [items, setItems] = useState<WorkspaceItem[]>(workspaceItems);
   const [query, setQuery] = useState('');
@@ -135,6 +137,7 @@ export function ContentWorkspace() {
             {copy.newContent}
           </span>
         </Button>
+        {nav && <div className={styles.libraryNav}>{nav}</div>}
       </section>
 
       {/* One Content workspace: Browse by area on the left, search, filter and results on the right */}
@@ -290,7 +293,6 @@ export function ContentWorkspace() {
         onClose={closeEditor}
         eyebrow={copy.editor.eyebrow}
         title={copy.editor.title}
-        description={copy.editor.description}
         footer={
           <>
             <Button onClick={() => save(false)}>{copy.editor.saveDraft}</Button>

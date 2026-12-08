@@ -27,12 +27,11 @@ export type QuizQuestion = {
 export const quizContentCopy = {
   // Hi-fi eyebrow for content screens
   eyebrow: 'Internal tool',
-  sampleDataNote: 'Sample data. Nothing here is connected to live content, and these screens are not part of participant testing.',
   searchLabel: 'Search questions',
   searchPlaceholder: 'Search questions, care areas, or keywords…',
   statusLabel: 'Status',
   allStatuses: 'All statuses',
-  tableCaption: 'Quiz questions (sample data)',
+  tableCaption: 'Quiz questions',
   columns: { question: 'Question', type: 'Type', careArea: 'Care area', status: 'Status', updated: 'Last updated' },
   count: (shown: number, total: number) => (shown === 0 ? `0 of ${total} questions` : `1–${shown} of ${total} questions`),
   updatedBy: (by: string) => `by ${by}`,

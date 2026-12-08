@@ -140,7 +140,7 @@ export const adminScreens: Record<AdminScreenId, AdminScreen> = {
     name: 'Metrics',
     path: '/content-metrics/',
     parent: 'dashboard',
-    scopeNote: 'App, Website and Communication numbers (sample data, not connected). Real analytics come later.',
+    scopeNote: 'App, Website and Communication numbers.',
   },
   'account-support': {
     id: 'account-support',
@@ -175,21 +175,21 @@ export const adminScreens: Record<AdminScreenId, AdminScreen> = {
     name: 'Email',
     path: '/email/',
     parent: 'dashboard',
-    scopeNote: 'Email templates, drafts and previews. Sample only: no email is sent or scheduled until an email provider is approved.',
+    scopeNote: 'Email templates, drafts and previews.',
   },
   'live-app': {
     id: 'live-app',
     name: 'Cuidance App',
     path: '/live/app/',
     parent: 'dashboard',
-    scopeNote: 'A static preview of the Cuidance App and its update history. Sample only: nothing is pushed to the app.',
+    scopeNote: 'A static preview of the Cuidance App and its update history.',
   },
   'live-website': {
     id: 'live-website',
     name: 'Brand Website',
     path: '/live/website/',
     parent: 'dashboard',
-    scopeNote: 'A static preview of the Brand Website and its update history. Sample only: nothing is published.',
+    scopeNote: 'A static preview of the Brand Website and its update history.',
   },
   settings: {
     id: 'settings',
@@ -205,32 +205,32 @@ export const adminScreens: Record<AdminScreenId, AdminScreen> = {
     id: 'sign-in',
     name: 'Sign In',
     path: '/sign-in/',
-    scopeNote: 'Sign in to Cuidance Admin Web. Prototype only: sign-in isn\'t connected yet.',
+    scopeNote: 'Sign in to Cuidance Admin Web.',
   },
   'create-account': {
     id: 'create-account',
     name: 'Create Account',
     path: '/create-account/',
-    scopeNote: 'Accounts are invitation only. Find your invitation to set up your account. Prototype only.',
+    scopeNote: 'Accounts are invitation only. Find your invitation to set up your account.',
   },
   // Phase 3: Forgot password as its own screen (it was a toggle on Sign In)
   'forgot-password': {
     id: 'forgot-password',
     name: 'Forgot Password',
     path: '/forgot-password/',
-    scopeNote: 'Ask for a link to choose a new password. In sample mode nothing is sent.',
+    scopeNote: 'Ask for a link to choose a new password.',
   },
   'accept-invitation': {
     id: 'accept-invitation',
     name: 'Accept Invitation',
     path: '/accept-invitation/',
-    scopeNote: 'Accept or decline an invitation to Cuidance Admin Web. Prototype only.',
+    scopeNote: 'Accept or decline an invitation to Cuidance Admin Web.',
   },
   'account-setup': {
     id: 'account-setup',
     name: 'Account Setup',
     path: '/account-setup/',
-    scopeNote: 'Set up an Admin Web account after accepting an invitation. Prototype only.',
+    scopeNote: 'Set up an Admin Web account after accepting an invitation.',
   },
 };
 

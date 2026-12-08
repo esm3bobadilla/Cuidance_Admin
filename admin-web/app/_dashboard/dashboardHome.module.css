@@ -74,14 +74,6 @@
   color: var(--color-success);
 }
 
-.sample {
-  padding: 0 var(--space-8);
-  border: var(--stroke-default) solid var(--color-border-strong);
-  border-radius: var(--radius-pill);
-  font: var(--type-data-small);
-  color: var(--color-ink-muted);
-}
-
 /* 72 px square field: one and a half times the old 48 px, and the height of the label
    and number beside it, so the card doesn't grow (64 px in narrow cards). The 64 x 64
    artwork scales evenly and is never stretched or cropped. */

@@ -15,7 +15,6 @@ export const dashboardCopy = {
   eyebrow: 'Internal tool',
   title: 'Cuidance Admin Web',
   description: 'Manage educational content, product information, sources, and safety review for the Cuidance app.',
-  sampleDataNote: 'Sample data. Nothing here is connected to live content, and these screens are not part of participant testing.',
   reviewQueue: {
     title: 'Review Queue',
     description: 'Content and changes that need attention from your team.',
@@ -28,7 +27,7 @@ export const dashboardCopy = {
   needsAttention: {
     title: 'Needs attention',
     description: 'Items that need review or action.',
-    tableCaption: 'Items that need attention (sample data)',
+    tableCaption: 'Items that need attention',
     action: 'View all review tasks',
   },
   reminder: {

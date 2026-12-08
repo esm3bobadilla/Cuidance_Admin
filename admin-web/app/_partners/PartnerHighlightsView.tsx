@@ -32,7 +32,6 @@ export function PartnerHighlightsView({ state }: { state: ReviewViewState }) {
 
   return (
     <div className={styles.view}>
-      <p className="note">{copy.sampleDataNote}</p>
       <p className={styles.banner}>
         <span className={styles.bannerTitle}>{copy.bannerTitle}</span>
         <span>{copy.bannerText}</span>

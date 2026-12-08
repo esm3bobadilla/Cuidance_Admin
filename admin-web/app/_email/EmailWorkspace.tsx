@@ -18,7 +18,6 @@ import cardNudge from '../../../shared/brand/illustrations/email/card-nudge.webp
 import cardReset from '../../../shared/brand/illustrations/email/card-reset.webp';
 import cardWelcome from '../../../shared/brand/illustrations/email/card-welcome.webp';
 import emptyContent from '../../../shared/brand/illustrations/empty/empty-content.webp';
-import { DemoBanner } from '../../components/feedback/DemoBanner';
 import { StateMessage } from '../../components/feedback/StateMessage';
 import { Toast } from '../../components/feedback/Toast';
 import { SearchField } from '../../components/forms/SearchField';
@@ -347,7 +346,6 @@ export function EmailWorkspace({ state = 'ready' }: { state?: EmailViewState }) 
         <span id="em-editor-title" tabIndex={-1} className="visually-hidden">
           {title}
         </span>
-        <DemoBanner imagesNote />
         {noticeRegion}
         <p role="status" className={styles.busy}>
           {busy}
@@ -410,6 +408,7 @@ export function EmailWorkspace({ state = 'ready' }: { state?: EmailViewState }) 
               <div className={styles.imageBlock}>
                 <UploadField
                   id="em-image"
+                  note={demoModeCopy.imagesNote}
                   label={copy.editor.image}
                   value={work.image}
                   showErrors
@@ -653,7 +652,6 @@ export function EmailWorkspace({ state = 'ready' }: { state?: EmailViewState }) 
           </Button>
         }
       />
-      <DemoBanner imagesNote />
       <p className={styles.roleNote} aria-label={copy.accessLabel}>
         {copy.roleNote[roleId]}
       </p>
@@ -734,7 +732,6 @@ function EmailPreview({ doc }: { doc: WorkDoc }) {
           {extra?.preheader && <p className={styles.meta}>{copy.editor.previewPreheader(extra.preheader)}</p>}
         </div>
         <div className={styles.message}>
-          <p className={styles.sampleTag}>{copy.editor.previewSample}</p>
           {src && <img src={src} alt={alt} className={doc.image ? styles.messagePhoto : styles.messageArt} />}
           {extra?.eyebrow && <p className={styles.messageEyebrow}>{extra.eyebrow}</p>}
           <p className={styles.messageHeading}>{doc.heading}</p>

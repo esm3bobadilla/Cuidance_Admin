@@ -158,7 +158,6 @@ export const supabaseModeCopy = {
   },
 
   // Replaces the sample-data notes on the review screens
-  dataNote: 'Development data from the Cuidance Admin Web workspace. These screens are not part of participant testing.',
   tableCaption: 'Review tasks',
   needsAttentionCaption: 'Items that need attention',
 

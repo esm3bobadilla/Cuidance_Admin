@@ -21,13 +21,15 @@ type UploadFieldProps = {
   id?: string;
   // Wording for the missing alt text message, when the screen needs its own
   altMissing?: string;
+  // PR #32: an extra sentence for the hint (the temporary-upload note in the demo)
+  note?: string;
 };
 
 const accepted = ['image/jpeg', 'image/png', 'image/webp'];
 
 // Image upload with required alt text (approved prototype, Email and Content editors).
 // Local only: the file is previewed in the browser and never sent anywhere by this component.
-export function UploadField({ label, value, onChange, maxMb = 5, showErrors = false, id: fixedId, altMissing }: UploadFieldProps) {
+export function UploadField({ label, value, onChange, maxMb = 5, showErrors = false, id: fixedId, altMissing, note }: UploadFieldProps) {
   const autoId = useId();
   const id = fixedId ?? autoId;
   const input = useRef<HTMLInputElement>(null);
@@ -59,6 +61,7 @@ export function UploadField({ label, value, onChange, maxMb = 5, showErrors = fa
       <legend className={styles.legend}>{label}</legend>
       <p id={`${id}-hint`} className={styles.hint}>
         {uploadFieldCopy.hint('JPG, PNG or WebP', maxMb)}
+        {note && ` ${note}`}
       </p>
       <input
         ref={input}

@@ -8,6 +8,7 @@ import { profileCopy } from '../../../shared/content/profile';
 import { useIdentity } from '../../app/_data/identity';
 import mark from '../../../shared/brand/logo/prototype/cuidance-mark-reversed.webp';
 import { CuIcon } from '../ui/CuIcon';
+import { EnvironmentNote } from './EnvironmentNote';
 import { SignOutControl } from './SignOutControl';
 import { useNativeDialog } from '../ui/useNativeDialog';
 import styles from './Sidebar.module.css';
@@ -127,17 +128,21 @@ function NavPanel({ logo, mode, onToggle, toggleRef }: PanelProps) {
         ))}
       </nav>
 
-      <section className={styles.user} aria-label={profileCopy.cardLabel}>
-        <span className={styles.avatar} aria-hidden="true">
-          {me.initials}
-        </span>
-        <span className={styles.userText}>
-          <span className={styles.userName}>{me.name}</span>
-          {me.role && <span className={styles.userRole}>{me.role}</span>}
-          {/* Phase 3: Sign out with the current user and role */}
-          <SignOutControl className={styles.signOut} errorClassName={styles.signOutError} />
-        </span>
-      </section>
+      {/* PR #32: the one Demo environment note, above the Team member card */}
+      <div className={styles.footer}>
+        <EnvironmentNote />
+        <section className={styles.user} aria-label={profileCopy.cardLabel}>
+          <span className={styles.avatar} aria-hidden="true">
+            {me.initials}
+          </span>
+          <span className={styles.userText}>
+            <span className={styles.userName}>{me.name}</span>
+            {me.role && <span className={styles.userRole}>{me.role}</span>}
+            {/* Phase 3: Sign out with the current user and role */}
+            <SignOutControl className={styles.signOut} errorClassName={styles.signOutError} />
+          </span>
+        </section>
+      </div>
     </div>
   );
 }
@@ -189,6 +194,7 @@ function Rail({ onExpand, expandRef }: RailProps) {
             })}
         </ul>
       </nav>
+      <EnvironmentNote compact />
       <span className={`${styles.avatar} ${styles.railAvatar}`} title={me.name}>
         <span aria-hidden="true">{me.initials}</span>
         <span className="visually-hidden">

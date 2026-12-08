@@ -32,7 +32,7 @@ export const teamAccessCopy = {
   description: 'Who can work in Cuidance Content Team and what each role can do.',
   filterLabel: 'Show members',
   all: 'All',
-  tableCaption: 'Team members (sample data)',
+  tableCaption: 'Team members',
   columns: { member: 'Member', role: 'Role', status: 'Status', lastActive: 'Last active' },
   // Prototype F09 boundary note
   boundary: 'Boundary: internal access management only. Provisional: role changes are not saved or enforced.',

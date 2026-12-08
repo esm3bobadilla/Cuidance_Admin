@@ -1,10 +1,11 @@
 'use client';
 
 import { useRef, useState, type FormEvent } from 'react';
+import { demoModeCopy } from '../../../shared/content/demo-mode';
 import { roleFor } from '../../../shared/content/admin-roles';
 import { adminScreens } from '../../../shared/content/admin-web-screens';
 import { defaultInvitationId, invitationsSeed } from '../../../shared/content/invitation';
-import { createAccountCopy as copy, entryCopy } from '../../../shared/content/sign-in';
+import { createAccountCopy as copy } from '../../../shared/content/sign-in';
 import { uiSymbols } from '../../../shared/content/ui-symbols';
 import { findInvitationByEmail, isValidEmail } from '../../../shared/onboarding/onboarding-rules';
 import { TextInput } from '../../components/forms/TextInput';
@@ -135,7 +136,7 @@ function SampleCreateAccount({ preview }: { preview?: CreateAccountPreview }) {
           </ButtonLink>
         </div>
       </form>
-      <p className={styles.notice}>{entryCopy.notice}</p>
+      <p className={styles.notice}>{demoModeCopy.label}</p>
     </SetupFrame>
   );
 }

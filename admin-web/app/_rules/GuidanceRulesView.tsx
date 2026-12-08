@@ -36,7 +36,6 @@ export function GuidanceRulesView({ state }: { state: ReviewViewState }) {
 
   return (
     <div className={styles.view}>
-      <p className="note">{copy.sampleDataNote}</p>
       <p className={styles.notice}>{copy.banner}</p>
       <noscript>
         <style>{`.${styles.toolbar} { display: none !important; }`}</style>

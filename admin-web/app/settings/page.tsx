@@ -12,7 +12,6 @@ export default function Page() {
   return (
     <main className="shell">
       <PageHeader title={copy.title} description={copy.description} />
-      <p className="note">{copy.sampleNote}</p>
       <WorkspaceAndReviewSettings />
       <DisplaySettingsSection />
       <NotificationAndTeamSettings />

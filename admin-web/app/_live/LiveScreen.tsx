@@ -14,7 +14,6 @@ import {
 import { can } from '../../../shared/content/permissions';
 import { memberName } from '../../../shared/content/team-roster';
 import appWelcome from '../../../shared/brand/live/app-welcome.jpg';
-import { DemoBanner } from '../../components/feedback/DemoBanner';
 import { StateMessage } from '../../components/feedback/StateMessage';
 import { Select } from '../../components/forms/Select';
 import { TextInput } from '../../components/forms/TextInput';
@@ -321,19 +320,24 @@ export function LiveScreen({ surface, state = 'ready' }: { surface: LiveSurface;
         // Visual Package 01: the Live signal sits once, in the header (not in the preview label)
         mark={<CuIcon name="live" variant="badge" size={48} />}
       />
-      <nav aria-label={copy.navLabel} className={styles.switcher}>
-        <ul>
-          {(['app', 'website'] as const).map((s) => (
-            <li key={s}>
-              <a href={`${base}${adminScreens[s === 'app' ? 'live-app' : 'live-website'].path}`} aria-current={s === surface ? 'page' : undefined}>
-                {s === surface && <span aria-hidden="true">✓ </span>}
-                <CuIcon name={s === 'app' ? 'phone' : 'web'} size={16} /> {copy.nav[s]}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-      <DemoBanner />
+      {/* PR #32 polish: one action row, the App / Website switcher on the left and Prepare update on the right */}
+      <div className={styles.actionRow}>
+        <nav aria-label={copy.navLabel} className={styles.switcher}>
+          <ul>
+            {(['app', 'website'] as const).map((s) => (
+              <li key={s}>
+                <a href={`${base}${adminScreens[s === 'app' ? 'live-app' : 'live-website'].path}`} aria-current={s === surface ? 'page' : undefined}>
+                  {s === surface && <span aria-hidden="true">✓ </span>}
+                  <CuIcon name={s === 'app' ? 'phone' : 'web'} size={16} /> {copy.nav[s]}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <Button variant="primary" onClick={prepare} aria-haspopup="dialog" disabled={loadState === 'loading' || loadState === 'error'}>
+          <CuIcon name="plus" size={16} /> {copy.prepare}
+        </Button>
+      </div>
       {failed && (
         <p className={styles.actionNote} role="alert">
           {failed}
@@ -341,9 +345,6 @@ export function LiveScreen({ surface, state = 'ready' }: { surface: LiveSurface;
       )}
       <div className={styles.intro} aria-label={copy.accessLabel} role="group">
         <p>{copy.roleNote[roleId]}</p>
-        <Button variant="primary" onClick={prepare} aria-haspopup="dialog" disabled={loadState === 'loading' || loadState === 'error'}>
-          <CuIcon name="plus" size={16} /> {copy.prepare}
-        </Button>
       </div>
 
       {loadState === 'loading' && <StateMessage kind="loading" title={copy.states.loading} />}
@@ -397,10 +398,11 @@ export function LiveScreen({ surface, state = 'ready' }: { surface: LiveSurface;
                 <BrandSiteFrame />
               )}
             </div>
-            {preview.kind !== 'unavailable' && (
+            {/* PR #32 polish: the Brand Website keeps one action (Open the Brand Website preview, below) */}
+            {preview.kind !== 'unavailable' && surface === 'app' && (
               <div>
                 <Button onClick={() => setFullPreview(true)} aria-haspopup="dialog">
-                  <CuIcon name={surface === 'app' ? 'phone' : 'web'} size={16} /> {copy.preview.openFull}
+                  <CuIcon name="phone" size={16} /> {copy.preview.openFull}
                 </Button>
               </div>
             )}

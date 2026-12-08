@@ -29,12 +29,11 @@ export type GuidanceItem = {
 };
 
 export const guidanceCopy = {
-  sampleDataNote: 'Sample data. Nothing here is connected to live content, and these screens are not part of participant testing.',
   searchLabel: 'Search guidance content',
   searchPlaceholder: 'Search guidance content…',
   statusLabel: 'Status',
   allStatuses: 'All statuses',
-  tableCaption: 'Guidance content (sample data)',
+  tableCaption: 'Guidance content',
   columns: { title: 'Title', careArea: 'Care area', type: 'Type', status: 'Status', updated: 'Last updated' },
   count: (shown: number, total: number) => (shown === 0 ? `0 of ${total} items` : `1–${shown} of ${total} items`),
   detail: {

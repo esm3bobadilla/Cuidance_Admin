@@ -1,6 +1,14 @@
 /* Live: Cuidance App and Brand Website previews (Phase 2 PR 1). Tokens only.
    No shadows on cards, rows or the website preview frame (prototype handoff notes). */
 
+.actionRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+}
+
 .switcher ul {
   display: inline-flex;
   flex-wrap: wrap;

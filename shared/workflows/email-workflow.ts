@@ -48,7 +48,7 @@ const allow = (ok: boolean, action: string) => {
 
 export function sendEmail<T extends EmailDoc>(actor: Actor, d: T): T {
   allow(emailActions(actor, d).includes('send'), 'send');
-  return { ...d, status: 'sent', when: 'Sent just now (demo, not delivered)' };
+  return { ...d, status: 'sent', when: 'Sent just now' };
 }
 
 export function scheduleEmail<T extends EmailDoc>(actor: Actor, d: T, whenLabel: string): T {

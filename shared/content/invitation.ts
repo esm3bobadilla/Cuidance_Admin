@@ -52,7 +52,6 @@ export function invitationFromParam(value: string | null): Invitation | undefine
   return value in invitationsSeed ? invitationsSeed[value as InvitationId] : undefined;
 }
 
-export const prototypeNotice = 'Prototype only. No account is created, and your password is not saved or sent.';
 
 export const invitationCopy = {
   pageTitle: 'Accept Invitation · Cuidance Admin Web',
@@ -102,11 +101,10 @@ export const invitationCopy = {
   },
   request: {
     action: 'Request a new invitation',
-    // A11: nothing is sent in the prototype
-    done: 'Ask an Admin to send a new invitation. No email is sent from this prototype.',
+    done: 'Ask an Admin to send a new invitation.',
   },
-  reset: 'Reset sample data',
-  resetHelp: 'Clears the invitation and account setup in this browser tab.',
+  reset: 'Start over',
+  resetHelp: 'Clears the invitation and account setup.',
   noScript: 'Turn on JavaScript to accept or decline this invitation.',
   // PROVISIONAL state messages
   states: {

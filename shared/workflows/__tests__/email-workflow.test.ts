@@ -62,10 +62,10 @@ describe('Email: roles', () => {
 });
 
 describe('Email: demo send and schedule', () => {
-  it('marks a sent email as not delivered, and makes it read-only', () => {
+  it('marks an email as sent (nothing is delivered in the demo), and makes it read-only', () => {
     const sent = sendEmail(admin, otherDraft);
     assert.equal(sent.status, 'sent');
-    assert.match(sent.when, /not delivered/);
+    assert.equal(sent.when, 'Sent just now');
     assert.ok(!emailActions(admin, sent).includes('edit'));
   });
 

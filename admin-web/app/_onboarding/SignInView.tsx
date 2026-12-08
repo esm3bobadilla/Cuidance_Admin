@@ -1,8 +1,9 @@
 'use client';
 
 import { useEffect, useState, type FormEvent } from 'react';
+import { demoModeCopy } from '../../../shared/content/demo-mode';
 import { adminScreens } from '../../../shared/content/admin-web-screens';
-import { entryCopy, signInCopy as copy } from '../../../shared/content/sign-in';
+import { signInCopy as copy } from '../../../shared/content/sign-in';
 import { supabaseModeCopy } from '../../../shared/content/supabase-mode';
 import { uiSymbols } from '../../../shared/content/ui-symbols';
 import { validateSignIn, type SignInErrors } from '../../../shared/onboarding/onboarding-rules';
@@ -143,7 +144,7 @@ export function SignInView({ preview }: { preview?: SignInPreview }) {
         </div>
       </form>
       <p className={styles.muted}>{copy.help}</p>
-      <p className={styles.notice}>{isSupabaseMode ? supabaseModeCopy.entryNotice : entryCopy.notice}</p>
+      <p className={styles.notice}>{isSupabaseMode ? supabaseModeCopy.entryNotice : demoModeCopy.label}</p>
     </SetupFrame>
   );
 }

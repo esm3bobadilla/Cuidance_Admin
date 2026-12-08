@@ -1,9 +1,10 @@
 'use client';
 
 import { useRef, useState } from 'react';
+import { demoModeCopy } from '../../../shared/content/demo-mode';
 import { roleFor } from '../../../shared/content/admin-roles';
 import { adminScreens } from '../../../shared/content/admin-web-screens';
-import { invitationCopy as copy, invitationFromParam, invitationsSeed, prototypeNotice, type Invitation } from '../../../shared/content/invitation';
+import { invitationCopy as copy, invitationFromParam, invitationsSeed, type Invitation } from '../../../shared/content/invitation';
 import { uiSymbols } from '../../../shared/content/ui-symbols';
 import { invitationView, type InvitationView } from '../../../shared/onboarding/onboarding-rules';
 import { Button, ButtonLink } from '../../components/ui/Button';
@@ -86,7 +87,7 @@ function SampleAcceptInvitation({ inviteParam, preview }: { inviteParam: string 
         <>
           <p className={styles.intro}>{copy.valid.intro}</p>
           <InvitationDetails invitation={invitation} />
-          <p className={styles.notice}>{prototypeNotice}</p>
+          <p className={styles.notice}>{demoModeCopy.label}</p>
           {saveFailed && <SaveError />}
           <noscript>
             <p className={styles.muted}>{copy.noScript}</p>

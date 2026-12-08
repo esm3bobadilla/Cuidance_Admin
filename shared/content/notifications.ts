@@ -51,7 +51,6 @@ export const notificationsSeed: SampleNotification[] = [
 
 export const notificationsCopy = {
   heading: 'Notifications',
-  sampleNote: 'Sample notifications. Nothing is sent or delivered yet.',
   unreadCount: (count: number) => (count === 0 ? 'No new notifications' : count === 1 ? '1 new' : `${count} new`),
   unreadLabel: 'New',
   readLabel: 'Read',

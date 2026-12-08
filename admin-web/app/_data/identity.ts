@@ -23,8 +23,9 @@ const sampleRole: AdminRoleId = 'super_admin';
 const sampleIdentity: Identity = {
   initials: profileCopy.initials,
   name: profileCopy.name,
-  role: `${roleNames[sampleRole]} (sample)`,
-  status: profileCopy.status,
+  role: roleNames[sampleRole],
+  // PR #32: no status line in the demo (the sidebar note says it is a demo)
+  status: '',
   adminRole: sampleRole,
   id: 'sample-me',
 };
