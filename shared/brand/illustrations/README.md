@@ -64,9 +64,11 @@ Alyssa, Nov 17, as shown on the Week 12 Mobile Art Library board
 How these copies were made: the separate `type-*.webp` files weren't in the PR #33 package,
 so each illustration was taken from the board PDF, where every image sits above its file name.
 They were saved at the board's size (600 x 600 px) as WebP, not redrawn, recolored or cropped.
-The board stores them as JPEG, so these are slightly softer than the app's own files. Swap in
-the original files from the app's `assets/` folder when the team has them; the names already
-match, so no code changes.
+The board stores them as JPEG, so these are slightly softer than the app's own files.
+
+These are copies from the T03_W12_Board_MobileArtLibrary_Cuidance_v01 PDF. The original
+type-*.webp files from the Cuidance_Prototype repo will replace them later (same file names, no
+code changes).
 
 | Use | Where |
 | --- | --- |

@@ -38,12 +38,14 @@ export type AppScreen = {
   hotspots: AppHotspot[];
 };
 
-export const appTabs: { id: AppTab; label: string }[] = [
-  { id: 'home', label: 'Home' },
-  { id: 'explore', label: 'Explore' },
-  { id: 'saved', label: 'Saved' },
-  { id: 'partners', label: 'Partners' },
-  { id: 'profile', label: 'Profile' },
+// icon: the Admin Web icon drawn on held-back panels, matching the art's tab bar as closely as the
+// approved icon set allows (Explore uses the magnifier, as the set has no compass)
+export const appTabs: { id: AppTab; label: string; icon: 'home' | 'search' | 'bookmark' | 'team' | 'person' }[] = [
+  { id: 'home', label: 'Home', icon: 'home' },
+  { id: 'explore', label: 'Explore', icon: 'search' },
+  { id: 'saved', label: 'Saved', icon: 'bookmark' },
+  { id: 'partners', label: 'Partners', icon: 'team' },
+  { id: 'profile', label: 'Profile', icon: 'person' },
 ];
 
 // The tab bar sits in the bottom 8% of every screen, in five equal slots
@@ -121,7 +123,8 @@ export const appScreens: AppScreen[] = [
     name: 'Product page',
     kind: 'detail',
     held: realBrands,
-    tabBar: false,
+    tabBar: true,
+    activeTab: 'explore',
     hotspots: [],
   },
   {
@@ -150,6 +153,8 @@ export const appPreviewCopy = {
   tabBarLabel: 'App tabs',
   tabLabel: (tab: string) => `${tab} tab`,
   showing: (screen: string) => `Showing ${screen}`,
+  // A held screen's link in the "Open a screen" row, e.g. "Product page (held back)"
+  heldLink: (screen: string) => `${screen} (held back)`,
   heldTitle: (screen: string) => `${screen} screen held back`,
   heldNext: 'An updated sample screen without brand names is needed from Team 03.',
   back: 'Back',

@@ -87,7 +87,7 @@ export function AppPreview({ idPrefix, headline, large = false }: { idPrefix: st
                 aria-current={current === id ? 'page' : undefined}
                 onClick={() => open(id, `${idPrefix}-link-${id}`)}
               >
-                {appScreenById(id).name}
+                {appScreenById(id).held ? copy.heldLink(appScreenById(id).name) : appScreenById(id).name}
               </button>
             </li>
           ))}
@@ -129,7 +129,7 @@ export function AppPreview({ idPrefix, headline, large = false }: { idPrefix: st
             </button>
           ))}
 
-          {/* A held screen has no image, so it draws a plain tab bar with text labels */}
+          {/* A held screen has no image, so it draws the same icon tab bar the screen art shows */}
           {screen.tabBar && !art && <div className={styles.tabBarDrawn} aria-hidden="true" />}
           {screen.tabBar && (
             <div role="group" aria-label={copy.tabBarLabel} className={art ? styles.tabs : `${styles.tabs} ${styles.tabsVisible}`}>
@@ -143,9 +143,17 @@ export function AppPreview({ idPrefix, headline, large = false }: { idPrefix: st
                     className={styles.hotspot}
                     style={place(tabHotspotBox(i))}
                     aria-current={active && screen.kind === 'tab' ? 'page' : undefined}
+                    data-open={active || undefined}
                     onClick={() => open(t.id, `${idPrefix}-tab-${t.id}`)}
                   >
-                    {art ? <span className="visually-hidden">{copy.tabLabel(t.label)}</span> : <span className={styles.tabText}>{t.label}</span>}
+                    {art ? (
+                      <span className="visually-hidden">{copy.tabLabel(t.label)}</span>
+                    ) : (
+                      <span className={styles.tabPill}>
+                        <CuIcon name={t.icon} size={18} />
+                        <span className="visually-hidden">{copy.tabLabel(t.label)}</span>
+                      </span>
+                    )}
                   </button>
                 );
               })}
