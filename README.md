@@ -168,8 +168,8 @@ Cuidance_Admin/
 │   └── brand/
 │       ├── heroes/        Cut-paper hero banner images (Phase B1 prototype; Review Tasks, Metrics and Email from Visual Package 01)
 │       ├── icons/         Phase B1 cu-icons path data (rendered by admin-web/components/ui/CuIcon.tsx)
-│       ├── illustrations/ Approved flat Cuidance illustrations (Phase A1, plus Phase B1 prototype assets; email/ for the email cards, roles/ and profile/ from Visual Package 01)
-│       ├── live/          Phase 2 static Live preview images (App screen, website hero) from the approved prototype
+│       ├── illustrations/ Approved flat Cuidance illustrations (Phase A1, plus Phase B1 prototype assets; email/ for the email cards, roles/ and profile/ from Visual Package 01; product-types/ for the 63 app product type illustrations on Product Library cards, PR #33)
+│       ├── live/          Phase 2 static Live preview images (App screen, website hero) from the approved prototype; app-screens/ for the Cuidance App sample screens in the clickable preview (PR #33)
 │       ├── auth/          Phase 3 approved paper-cut background for Sign in, Create account and Forgot password
 │       └── logo/          Approved Logo Version 4 files (package v03); prototype/ holds the cream mark for the icon rail
 │           ├── png/

@@ -13,7 +13,6 @@ import {
 } from '../../../shared/content/live';
 import { can } from '../../../shared/content/permissions';
 import { memberName } from '../../../shared/content/team-roster';
-import appWelcome from '../../../shared/brand/live/app-welcome.jpg';
 import { StateMessage } from '../../components/feedback/StateMessage';
 import { Select } from '../../components/forms/Select';
 import { TextInput } from '../../components/forms/TextInput';
@@ -29,6 +28,7 @@ import { WorkflowError } from '../../../shared/workflows/product-workflow';
 import { applyLiveAction, canEditLive, liveActions, publishingAvailable, saveLiveUpdate, validateLiveUpdate } from '../../../shared/workflows/live-workflow';
 import { updateDemo, useDemo } from '../_data/demoStore';
 import { useIdentity } from '../_data/identity';
+import { AppPreview } from './AppPreview';
 import styles from './live.module.css';
 
 export type LiveViewState = 'ready' | 'loading' | 'empty' | 'error' | 'unavailable';
@@ -393,7 +393,7 @@ export function LiveScreen({ surface, state = 'ready' }: { surface: LiveSurface;
               {preview.kind === 'unavailable' ? (
                 <StateMessage kind="unavailable" title={copy.preview.unavailableTitle} body={copy.preview.unavailableBody} />
               ) : surface === 'app' ? (
-                <PhoneFrame headline={headline} changed={headline !== liveCurrent.app.headline} />
+                <AppPreview idPrefix="lv-app" headline={headline !== liveCurrent.app.headline ? headline : undefined} />
               ) : (
                 <BrandSiteFrame />
               )}
@@ -605,7 +605,7 @@ export function LiveScreen({ surface, state = 'ready' }: { surface: LiveSurface;
         )}
         <div className={styles.fullStage}>
           {surface === 'app' ? (
-            <PhoneFrame headline={headline} changed={headline !== liveCurrent.app.headline} large />
+            <AppPreview idPrefix="lv-app-full" headline={headline !== liveCurrent.app.headline ? headline : undefined} large />
           ) : (
             <div className={styles.fullSite} data-device={device}>
               <BrandSiteFrame device={device} large />
@@ -673,18 +673,7 @@ export function LiveScreen({ surface, state = 'ready' }: { surface: LiveSurface;
 
 // ---------- frames
 
-// The approved phone frame: the App screen image inside a device outline (420 x 968 ratio).
-// When an update changes the headline, it shows as a labeled overlay on the screen.
-function PhoneFrame({ headline, changed, large = false }: { headline: string; changed: boolean; large?: boolean }) {
-  return (
-    <figure className={large ? `${styles.phone} ${styles.phoneLarge}` : styles.phone} aria-label={copy.preview.phoneLabel}>
-      <div className={styles.phoneScreen}>
-        <img src={appWelcome.src} width={appWelcome.width} height={appWelcome.height} alt={copy.preview.phoneAlt} />
-        {changed && <p className={styles.phoneOverlay}>{headline}</p>}
-      </div>
-    </figure>
-  );
-}
+// The App preview is a static, clickable simulation of sample screens: see AppPreview.tsx (PR #33).
 
 // Brand Website preview (Nov 29, 2026): the Team 03 Brand Website prototype, built into
 // public/brand-website/ without its prototype review controls (see docs/Phase-3/brand-website/).

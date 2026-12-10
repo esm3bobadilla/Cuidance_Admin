@@ -53,3 +53,28 @@ In dark mode the role markers and the Profile illustration sit on the light-gree
 surface (`--color-brand`), so the dark green hands stay visible. The earlier role
 illustrations (`illus-hands-jar.png`, `illus-arch-drop.webp`) are no longer used on screen;
 the files stay as approved assets. `illus-leaf-hand.png` is still used by Account Setup.
+
+## Product type illustrations (PR #33, Dec 10, 2026)
+
+`product-types/type-*.webp`: the 63 Cuidance app product type illustrations (bath bomb
+through toner). Source: the Cuidance_Prototype `assets/` folder, ChatGPT illustrations by
+Alyssa, Nov 17, as shown on the Week 12 Mobile Art Library board
+(`T03_W12_Board_MobileArtLibrary_Cuidance_v01`). File names match the app's.
+
+How these copies were made: the separate `type-*.webp` files weren't in the PR #33 package,
+so each illustration was taken from the board PDF, where every image sits above its file name.
+They were saved at the board's size (600 x 600 px) as WebP, not redrawn, recolored or cropped.
+The board stores them as JPEG, so these are slightly softer than the app's own files. Swap in
+the original files from the app's `assets/` folder when the team has them; the names already
+match, so no code changes.
+
+| Use | Where |
+| --- | --- |
+| Product Library cards, when a record has no uploaded image | `admin-web/app/_productLibrary/ProductLibrary.tsx` |
+| Which record shows which file, and the alt text | `shared/content/product-type-images.ts` (the only mapping) |
+
+Unlike the decorative illustrations above, these carry alt text that describes the product
+type (for example "Illustration of a foundation bottle"), because they stand in for a product
+image. They are illustrations of a product type, never product photos: product photos stay
+out until Team 03 decides how to handle image rights. 21 of the 63 files are used today; the
+rest are kept so new categories can be mapped without another asset request.

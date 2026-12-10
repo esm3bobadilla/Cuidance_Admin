@@ -282,8 +282,7 @@ export const liveCopy = {
     showing: (title: string) => `Previewing "${title}". Not live.`,
     backToCurrent: 'Back to current preview',
     liveBadge: { app: 'Live', website: 'Published' },
-    phoneLabel: 'Smartphone showing the Cuidance App (static preview)',
-    phoneAlt: 'Cuidance App welcome screen: Beauty guidance that fits you, with a Create account button',
+    // App preview screens, hotspots and labels: live-app-screens.ts (PR #33)
     // Brand Website: the Team 03 prototype, shown inside Admin Web (sample, not live)
     siteFrameTitle: 'Cuidance Brand Website (interactive preview)',
     openPrototype: 'Open the Brand Website preview',
@@ -293,7 +292,7 @@ export const liveCopy = {
     openFull: 'Open full-size preview',
     fullTitle: { app: 'Cuidance App preview', website: 'Brand Website preview' },
     fullNote: {
-      app: 'Static preview inside Admin Web.',
+      app: 'Sample screens inside Admin Web. Use the tab bar and the links above the phone to move between screens.',
       website: 'Brand Website preview inside Admin Web. Use the site’s own menu and links to move between pages.',
     },
     deviceLabel: 'Preview width',

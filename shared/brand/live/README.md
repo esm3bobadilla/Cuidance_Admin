@@ -5,9 +5,8 @@ for the static Live previews. Both are sample previews, not the live app or webs
 
 | File | Used in |
 | --- | --- |
-| `app-welcome.jpg` | Cuidance App preview, inside the phone frame (420 x 968 screen ratio) |
+| `app-welcome.jpg` | Not in use since Dec 10, 2026 (PR #33): Live > Cuidance App now shows the sample screens in `app-screens/`. Kept as an approved asset |
 | `web-home-hero.jpg` | Not in use since Nov 29, 2026: Live > Brand Website now shows the Team 03 Brand Website prototype (`admin-web/public/brand-website/`). Kept as an approved asset |
 
-Open dependency (prototype handoff notes): the App screen is the welcome-screen fallback,
-not the PR22 build. Replace it inside the same phone frame once PR22 is confirmed as the
-source of truth, and check both previews.
+The open dependency from the prototype handoff notes (the App screen was the welcome-screen
+fallback) is closed by PR #33: the App preview now uses the current sample screens.

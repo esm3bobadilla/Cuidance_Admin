@@ -18,6 +18,8 @@ import {
 } from '../../../shared/content/product-categories';
 import catProduct from '../../../shared/brand/illustrations/content-categories/cat-product.webp';
 import emptyContent from '../../../shared/brand/illustrations/empty/empty-content.webp';
+import { productTypeImageFor } from '../../../shared/content/product-type-images';
+import { productTypeArt } from './productTypeArt';
 import { StateMessage } from '../../components/feedback/StateMessage';
 import { Select } from '../../components/forms/Select';
 import { SearchField } from '../../components/forms/SearchField';
@@ -637,11 +639,18 @@ function ProductCard({
 }) {
   const titleId = `pl-card-${r.id}`;
   const linkCount = copy.card.linked(r.links.length);
+  const typeArt = productTypeImageFor(r);
   return (
     <article className={styles.card} aria-labelledby={titleId} data-selected={selected}>
       <div className={styles.cardMedia}>
         {r.image ? (
           <ImagePreview image={r.image} className={styles.cardImage} />
+        ) : typeArt ? (
+          <>
+            {/* PR #33: the product type illustration (shared/content/product-type-images.ts), not a product photo */}
+            <img src={productTypeArt[typeArt.file].src} width={productTypeArt[typeArt.file].width} height={productTypeArt[typeArt.file].height} alt={typeArt.alt} className={styles.cardTypeArt} />
+            <span className={styles.cardNoImage}>{copy.card.typeIllustration}</span>
+          </>
         ) : (
           <>
             <img src={catProduct.src} width={72} height={72} alt="" className={styles.cardPlaceholder} />
