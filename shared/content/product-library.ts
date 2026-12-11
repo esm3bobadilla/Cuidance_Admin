@@ -944,6 +944,8 @@ export const productLibraryCopy = {
   card: {
     view: 'View',
     noImage: 'No image yet',
+    // PR #33: shown under a product type illustration, so it isn't mistaken for a product photo
+    typeIllustration: 'Product type illustration',
     selected: '(open)',
     linked: (n: number) => (n === 0 ? 'Not linked yet' : n === 1 ? '1 linked item' : `${n} linked items`),
   },

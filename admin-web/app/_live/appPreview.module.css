@@ -1,0 +1,238 @@
+/* Live > Cuidance App preview (PR #33): sample screens in a 390 x 844 phone frame */
+
+.wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-12);
+  width: 100%;
+}
+
+/* "Preview · sample screens, not connected to the live app": text and an icon, never color alone */
+.label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin: 0;
+  padding: var(--space-8) var(--space-12);
+  border: var(--stroke-default) solid var(--color-info);
+  border-radius: var(--radius-pill);
+  background: var(--color-info-surface);
+  color: var(--color-ink);
+  font: var(--type-body-small);
+  text-align: center;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4) var(--space-8);
+  font: var(--type-body-small);
+}
+
+.linksTitle {
+  color: var(--color-ink-muted);
+}
+
+.links ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  min-height: var(--size-touch-target);
+  padding: 0 var(--space-12);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-accent);
+  font: var(--type-link);
+  text-decoration: underline;
+  text-underline-offset: var(--stroke-strong);
+  cursor: pointer;
+}
+
+.link:hover {
+  color: var(--color-accent-hover);
+}
+
+/* The open screen: blue selected state plus a check mark and bold weight, not color alone */
+.link[aria-current='page'] {
+  background: var(--color-selected-surface);
+  color: var(--color-selected);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.link[aria-current='page']::before {
+  content: '✓ ';
+}
+
+/* ---------- Phone frame */
+
+.phone {
+  width: min(100%, calc(var(--layout-sidebar-width) + var(--space-48)));
+  margin: 0;
+  padding: var(--space-12);
+  /* Shell green stays dark in both themes, so the frame reads as a phone in light and dark */
+  border: var(--stroke-strong) solid var(--color-shell);
+  border-radius: calc(var(--radius-medium) * 3);
+  background: var(--color-shell);
+}
+
+.wrapLarge .phone {
+  width: min(100%, calc(var(--layout-drawer-width) * 0.8));
+}
+
+.screen {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 390 / 844;
+  border-radius: calc(var(--radius-medium) * 2);
+  background: var(--color-surface);
+}
+
+/* The supplied screens are within 1.5% of 390 x 844, so they fill the screen exactly and the
+   hotspot percentages line up with the art */
+.shot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+/* ---------- Hotspots: real buttons over the screen art, never under 44 x 44 px */
+
+.hotspot {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--size-touch-target);
+  min-height: var(--size-touch-target);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  cursor: pointer;
+}
+
+.hotspot:hover {
+  outline: var(--stroke-default) dashed var(--color-accent);
+  outline-offset: calc(var(--stroke-default) * -1);
+}
+
+/* Two-tone ring, so focus shows on both the light screens and the dark tab bar */
+.hotspot:focus-visible,
+:global(:root[data-focus='always']) .hotspot:focus {
+  outline: var(--stroke-strong) solid var(--color-accent);
+  outline-offset: calc(var(--stroke-strong) * -1);
+  box-shadow: inset 0 0 0 calc(var(--stroke-strong) * 2) var(--color-surface);
+}
+
+.tabs {
+  display: contents;
+}
+
+/* Held screens have no image, so the tab bar is drawn to match the art: a dark pill with icons,
+   and the open tab as a light filled pill (a shape, not color alone). The frame is too narrow for
+   five 44 px targets plus a visible label, so the open tab's name is in the panel title and in
+   each button's screen reader label. */
+.tabBarDrawn {
+  position: absolute;
+  top: 92%;
+  left: 2.5%;
+  width: 95%;
+  height: 7.5%;
+  border-radius: var(--radius-pill);
+  background: var(--color-shell);
+}
+
+.tabPill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  padding: var(--space-8);
+  border-radius: var(--radius-pill);
+  color: var(--color-shell-ink);
+}
+
+.tabsVisible .hotspot[data-open] .tabPill {
+  background: var(--color-shell-control-surface);
+  color: var(--color-shell-control-ink);
+}
+
+/* ---------- Held screen panel */
+
+.held {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--space-8);
+  height: 100%;
+  padding: var(--space-24) var(--space-16);
+  background: var(--color-surface-warm);
+  color: var(--color-ink);
+  font: var(--type-body-small);
+}
+
+.held[data-tabbar] {
+  padding-bottom: 20%;
+}
+
+.held p {
+  margin: 0;
+}
+
+.heldTitle {
+  font: var(--type-heading-6);
+}
+
+.heldBack {
+  min-height: var(--size-touch-target);
+  margin-top: var(--space-8);
+  padding: var(--space-12) var(--space-24);
+  border: var(--stroke-default) solid var(--color-accent);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-accent);
+  font: var(--type-button);
+  cursor: pointer;
+}
+
+/* An update's new headline, shown on a solid panel so it never depends on the image */
+.overlay {
+  position: absolute;
+  top: 34%;
+  right: var(--space-12);
+  left: var(--space-12);
+  margin: 0;
+  padding: var(--space-12);
+  border: var(--stroke-strong) solid var(--color-selected);
+  border-radius: var(--radius-small);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: var(--type-heading-5);
+  font-family: var(--font-display);
+  font-weight: 400;
+  pointer-events: none;
+}
+
+@media (forced-colors: active) {
+  .hotspot:focus-visible {
+    outline-color: Highlight;
+  }
+
+  .link[aria-current='page'],
+  .tabsVisible .hotspot[data-open] .tabPill {
+    outline: var(--stroke-strong) solid Highlight;
+  }
+}

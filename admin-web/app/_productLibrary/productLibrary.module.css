@@ -128,6 +128,23 @@
   height: auto;
 }
 
+/* PR #33: product type illustration, shown whole (square art in the 16:9 media area) */
+.cardMedia:has(.cardTypeArt) {
+  padding-top: var(--space-12);
+  overflow: hidden;
+}
+
+/* Fills the height left above the caption; square, so its width follows */
+.cardTypeArt {
+  flex: 1 1 0;
+  width: auto;
+  max-width: 100%;
+  min-height: 0;
+  aspect-ratio: 1;
+  border-radius: var(--radius-small);
+  object-fit: contain;
+}
+
 .cardNoImage {
   font: var(--type-caption);
   color: var(--color-ink-muted);
