@@ -20,6 +20,9 @@ What it does:
      marker and hand cursor on the Products screen, and the mouse cursor on the Home screen,
      are removed. Nothing else in those screens changes. Each original is matched by its
      sha256, so no other image can be touched.
+  4. Points the App Store and Google Play buttons (3 of each: the Home page Download App band,
+     the Download App page and its "Get the Cuidance app today." band) to the live Cuidance
+     web app in a new tab (PR #34). The button text and labels are unchanged.
 
 Usage:
   python3 -I derive_brand_website.py SOURCE.html OUTPUT.html
@@ -33,6 +36,14 @@ import sys
 SOURCE_SHA256 = '3ca82c996feadb3e8eb2cc7f9bb494f5773ccb74a8106ae80454f00fd6e017a4'
 VIEWER_START = '</script>\n</head>\n<body>\n<x-dc>\n'
 HERE = os.path.dirname(os.path.abspath(__file__))
+
+# PR #34: the store buttons open the live Cuidance web app (the source's links are placeholders)
+LIVE_APP = 'https://alyssaramirez601.github.io/Cuidance_Prototype/app/'
+STORE_LINKS = [
+    'href=\\"https://apps.apple.com/\\" target=\\"_blank\\" rel=\\"noopener\\"',
+    'href=\\"https://play.google.com/store\\" target=\\"_blank\\" rel=\\"noopener\\"',
+]
+LIVE_LINK = f'href=\\"{LIVE_APP}\\" target=\\"_blank\\" rel=\\"noopener noreferrer\\"'
 # sha256 of the original embedded image -> retouched replacement (same size, 314 x 680)
 RETOUCHED = {
     '5ff5e6fc710341e2825ed4a404d36bde4024d32bcb125194cd69f6ee22ab5336': 'retouched/app-screen-products.webp',
@@ -145,6 +156,11 @@ def main(src, out):
     page = re.sub(r'data:image/webp;base64,([A-Za-z0-9+/=]+)', swap, page)
     if set(replaced) != set(RETOUCHED):
         sys.exit('Could not find both app-screen images to replace.')
+    for link in STORE_LINKS:
+        if page.count(link) != 3:
+            sys.exit('Could not find the three App Store and three Google Play buttons.')
+        page = page.replace(link, LIVE_LINK)
+    print('pointed 3 App Store and 3 Google Play buttons to', LIVE_APP)
     print('replaced app-screen images:', ', '.join(f'{RETOUCHED[k]} x{v}' for k, v in replaced.items()))
     open(out, 'w', encoding='utf-8').write(page)
     print(f'kept the first {len(keep)} of {len(text)} characters (fonts, website, runtime) unchanged except the two app-screen images; wrote {out}')

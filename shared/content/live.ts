@@ -292,7 +292,7 @@ export const liveCopy = {
     openFull: 'Open full-size preview',
     fullTitle: { app: 'Cuidance App preview', website: 'Brand Website preview' },
     fullNote: {
-      app: 'Sample screens inside Admin Web. Use the tab bar and the links above the phone to move between screens.',
+      app: 'Live app shows the real Cuidance app. Sample screens shows static screens inside Admin Web: use the tab bar and the links above the phone to move between them.',
       website: 'Brand Website preview inside Admin Web. Use the site’s own menu and links to move between pages.',
     },
     deviceLabel: 'Preview width',

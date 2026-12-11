@@ -159,3 +159,27 @@ export const appPreviewCopy = {
   heldNext: 'An updated sample screen without brand names is needed from Team 03.',
   back: 'Back',
 };
+
+// ---------- Live app view (PR #34)
+// Live > Cuidance App can also show the real, public Cuidance app (the team's GitHub Pages
+// build) in the same phone frame. It's a plain web page in a frame: Admin Web sends it nothing,
+// and the frame can't reach Admin Web. Admin Web has no Content Security Policy today; if one is
+// added, frame-src must allow exactly this address.
+export const liveAppUrl = 'https://alyssaramirez601.github.io/Cuidance_Prototype/app/';
+
+// The app is laid out for a 390 x 844 phone; the frame draws it at that size and scales it down
+export const liveAppViewport = { width: 390, height: 844 };
+
+export type AppView = 'live' | 'sample';
+
+export const appViewCopy = {
+  toggleLabel: 'App view',
+  views: { live: 'Live app', sample: 'Sample screens' } satisfies Record<AppView, string>,
+  liveLabel: 'Live app · this is the real Cuidance app. Signing in uses real accounts.',
+  frameTitle: 'Cuidance app, live',
+  openNewTab: 'Open in new tab',
+  openNewTabHidden: '(opens the live Cuidance app in a new tab)',
+  newTabNote: 'Sign-in may only work in the new tab.',
+  // Shown in the Live app view while an update is being previewed: the live app can't show it
+  updateNote: 'The update’s new headline shows in Sample screens, not in the live app.',
+};
