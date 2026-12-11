@@ -34,7 +34,7 @@ The script:
 
 4. **Swaps in two retouched app screens.** It replaces two embedded app-screen images with the cleaned copies in `retouched/` (see "App screen retouch"). Each original is matched by its sha256, so no other image is touched. The other 47 embedded image references are unchanged.
 
-5. **Points the store buttons to the live app (PR #34).** The three App Store and three Google Play buttons (the Home page Download App band, the Download App page, and its "Get the Cuidance app today." band) open the live Cuidance web app in a new tab, with `rel="noopener noreferrer"`. Their text and labels are unchanged.
+5. **Points the store buttons to the live app (PR #34).** The three App Store and three Google Play buttons (the Home page Download App band, the Download App page, and its "Get the Cuidance app today." band) open the live Cuidance web app in a new tab, with `rel="noopener noreferrer"`. Their screen reader label is "Open the Cuidance web app (opens in a new tab)"; the visible text ("App Store", "Google Play") is unchanged.
 
 Apart from those two screen images and the store links, the website's design, copy, images and phone compositions are not edited.
 
@@ -78,7 +78,7 @@ CLAUDE.md says prototype and wireframe HTML is reference only and new dependenci
 
 ## Limitations
 
-- **App Store and Google Play buttons** open the live Cuidance web app in a new tab (PR #34). Their labels still name the App Store and Google Play.
+- **App Store and Google Play buttons** open the live Cuidance web app in a new tab (PR #34). Their visible text still reads "App Store" and "Google Play"; screen readers hear "Open the Cuidance web app (opens in a new tab)".
 - **Privacy, Terms and Accessibility pages** aren't in the prototype; the site shows a short note instead.
 - **Contact form:** nothing is sent.
 - **The Download App right-hand phone** (the Products screen) is mostly empty ("No products in this category yet."), as in the actual screen. Only its recording marks were removed.

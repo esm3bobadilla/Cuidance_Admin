@@ -1,7 +1,9 @@
 'use client';
 
 // Live > Cuidance App (PR #34): a toggle between the real, public Cuidance app in the phone
-// frame ("Live app", the default) and the PR #33 sample screens ("Sample screens", unchanged).
+// frame ("Live app", the default) and the PR #33 sample screens ("Update preview", where a
+// proposed update's headline shows). LiveScreen holds the choice, so "View preview" in Update
+// history can switch to Update preview.
 // The live app loads only while its view is open. Admin Web sends it nothing: it's the team's
 // public GitHub Pages build in a frame, and the frame can't reach Admin Web.
 
@@ -12,13 +14,14 @@ import { CuIcon } from '../../components/ui/CuIcon';
 import { AppPreview } from './AppPreview';
 import styles from './appPreview.module.css';
 
-export function AppViews({ idPrefix, headline, large = false }: { idPrefix: string; headline?: string; large?: boolean }) {
-  const [view, setView] = useState<AppView>('live');
+type AppViewsProps = { idPrefix: string; view: AppView; onView: (view: AppView) => void; headline?: string; large?: boolean };
+
+export function AppViews({ idPrefix, view, onView, headline, large = false }: AppViewsProps) {
   return (
     <div className={styles.views}>
       <div role="group" aria-label={copy.toggleLabel} className={styles.viewToggle}>
-        {(['live', 'sample'] as const).map((v) => (
-          <button key={v} type="button" id={`${idPrefix}-view-${v}`} className={styles.viewButton} aria-pressed={view === v} onClick={() => setView(v)}>
+        {(['live', 'update'] as const).map((v) => (
+          <button key={v} type="button" id={`${idPrefix}-view-${v}`} className={styles.viewButton} aria-pressed={view === v} onClick={() => onView(v)}>
             {view === v && <span aria-hidden="true">✓ </span>}
             <span className={styles.viewIcon}>
               <CuIcon name={v === 'live' ? 'live' : 'phone'} size={16} />
@@ -27,12 +30,12 @@ export function AppViews({ idPrefix, headline, large = false }: { idPrefix: stri
           </button>
         ))}
       </div>
-      {view === 'live' ? <LiveApp headline={headline} large={large} /> : <AppPreview idPrefix={idPrefix} headline={headline} large={large} />}
+      {view === 'live' ? <LiveApp large={large} /> : <AppPreview idPrefix={idPrefix} headline={headline} large={large} />}
     </div>
   );
 }
 
-function LiveApp({ headline, large }: { headline?: string; large: boolean }) {
+function LiveApp({ large }: { large: boolean }) {
   // The frame draws the app at its own 390 x 844 size and scales it to the screen's width
   const screen = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
@@ -51,7 +54,6 @@ function LiveApp({ headline, large }: { headline?: string; large: boolean }) {
       <p className={`${styles.label} ${styles.labelLive}`}>
         <CuIcon name="alert" size={16} /> {copy.liveLabel}
       </p>
-      {headline && <p className={styles.liveNote}>{copy.updateNote}</p>}
       <figure className={styles.phone}>
         <div ref={screen} className={styles.screen}>
           <iframe

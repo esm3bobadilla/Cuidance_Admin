@@ -8,7 +8,7 @@
   width: 100%;
 }
 
-/* "Preview · sample screens, not connected to the live app": text and an icon, never color alone */
+/* The view label ("Update preview · …" or "Live app · …"): text and an icon, never color alone */
 .label {
   display: flex;
   align-items: center;
@@ -21,57 +21,6 @@
   color: var(--color-ink);
   font: var(--type-body-small);
   text-align: center;
-}
-
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-4) var(--space-8);
-  font: var(--type-body-small);
-}
-
-.linksTitle {
-  color: var(--color-ink-muted);
-}
-
-.links ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-4);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.link {
-  min-height: var(--size-touch-target);
-  padding: 0 var(--space-12);
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--color-accent);
-  font: var(--type-link);
-  text-decoration: underline;
-  text-underline-offset: var(--stroke-strong);
-  cursor: pointer;
-}
-
-.link:hover {
-  color: var(--color-accent-hover);
-}
-
-/* The open screen: blue selected state plus a check mark and bold weight, not color alone */
-.link[aria-current='page'] {
-  background: var(--color-selected-surface);
-  color: var(--color-selected);
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.link[aria-current='page']::before {
-  content: '✓ ';
 }
 
 /* ---------- Phone frame */
@@ -196,18 +145,6 @@
   font: var(--type-heading-6);
 }
 
-.heldBack {
-  min-height: var(--size-touch-target);
-  margin-top: var(--space-8);
-  padding: var(--space-12) var(--space-24);
-  border: var(--stroke-default) solid var(--color-accent);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  color: var(--color-accent);
-  font: var(--type-button);
-  cursor: pointer;
-}
-
 /* An update's new headline, shown on a solid panel so it never depends on the image */
 .overlay {
   position: absolute;
@@ -231,13 +168,12 @@
     outline-color: Highlight;
   }
 
-  .link[aria-current='page'],
   .tabsVisible .hotspot[data-open] .tabPill {
     outline: var(--stroke-strong) solid Highlight;
   }
 }
 
-/* ---------- PR #34: Live app / Sample screens toggle and the live app frame */
+/* ---------- PR #34: Live app / Update preview toggle and the live app frame */
 
 .views {
   display: flex;

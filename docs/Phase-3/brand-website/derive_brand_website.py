@@ -22,7 +22,8 @@ What it does:
      sha256, so no other image can be touched.
   4. Points the App Store and Google Play buttons (3 of each: the Home page Download App band,
      the Download App page and its "Get the Cuidance app today." band) to the live Cuidance
-     web app in a new tab (PR #34). The button text and labels are unchanged.
+     web app in a new tab (PR #34), with the screen reader label "Open the Cuidance web app (opens
+     in a new tab)". The visible button text is unchanged.
 
 Usage:
   python3 -I derive_brand_website.py SOURCE.html OUTPUT.html
@@ -39,11 +40,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 # PR #34: the store buttons open the live Cuidance web app (the source's links are placeholders)
 LIVE_APP = 'https://alyssaramirez601.github.io/Cuidance_Prototype/app/'
+# Each button's link and screen reader label; the visible text ("App Store", "Google Play") stays
 STORE_LINKS = [
-    'href=\\"https://apps.apple.com/\\" target=\\"_blank\\" rel=\\"noopener\\"',
-    'href=\\"https://play.google.com/store\\" target=\\"_blank\\" rel=\\"noopener\\"',
+    'href=\\"https://apps.apple.com/\\" target=\\"_blank\\" rel=\\"noopener\\" aria-label=\\"Download Cuidance on the App Store (opens in a new tab)\\"',
+    'href=\\"https://play.google.com/store\\" target=\\"_blank\\" rel=\\"noopener\\" aria-label=\\"Get Cuidance on Google Play (opens in a new tab)\\"',
 ]
-LIVE_LINK = f'href=\\"{LIVE_APP}\\" target=\\"_blank\\" rel=\\"noopener noreferrer\\"'
+LIVE_LINK = f'href=\\"{LIVE_APP}\\" target=\\"_blank\\" rel=\\"noopener noreferrer\\" aria-label=\\"Open the Cuidance web app (opens in a new tab)\\"'
 # sha256 of the original embedded image -> retouched replacement (same size, 314 x 680)
 RETOUCHED = {
     '5ff5e6fc710341e2825ed4a404d36bde4024d32bcb125194cd69f6ee22ab5336': 'retouched/app-screen-products.webp',
