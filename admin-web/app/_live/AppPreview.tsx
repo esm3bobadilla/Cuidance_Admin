@@ -1,13 +1,12 @@
 'use client';
 
-// Live > Cuidance App preview (PR #33): a static, clickable simulation of the app's sample
-// screens in a phone frame. Screens, hotspots and copy live in shared/content/live-app-screens.ts.
+// Live > Cuidance App, Update preview (PR #33; named in PR #34): a static, clickable simulation
+// of the app's sample screens in a phone frame, where a proposed update's headline is shown. Screens, hotspots and copy live in shared/content/live-app-screens.ts.
 // Nothing here loads or links to the live app or its backend: the screens are images in this repo.
 
 import { useState, type CSSProperties } from 'react';
 import type { StaticImageData } from 'next/image';
 import {
-  appDetailLinks,
   appPreviewCopy as copy,
   appScreenById,
   appTabs,
@@ -20,7 +19,6 @@ import home from '../../../shared/brand/live/app-screens/MobileApp_Home.png';
 import saved from '../../../shared/brand/live/app-screens/MobileApp_Saved.png';
 import partners from '../../../shared/brand/live/app-screens/MobileApp_Partners.png';
 import result from '../../../shared/brand/live/app-screens/MobileApp_GuidanceResult.png';
-import quiz from '../../../shared/brand/live/app-screens/MobileApp_Quiz.png';
 import { CuIcon } from '../../components/ui/CuIcon';
 import styles from './appPreview.module.css';
 
@@ -29,7 +27,6 @@ const screenArt: Record<AppScreenFile, StaticImageData> = {
   'MobileApp_Saved.png': saved,
   'MobileApp_Partners.png': partners,
   'MobileApp_GuidanceResult.png': result,
-  'MobileApp_Quiz.png': quiz,
 };
 
 const place = (b: HotspotBox): CSSProperties => ({ left: `${b.left}%`, top: `${b.top}%`, width: `${b.width}%`, height: `${b.height}%` });
@@ -55,7 +52,7 @@ export function AppPreview({ idPrefix, headline, large = false }: { idPrefix: st
       show(id);
       // Move to the new screen's Back control, so keyboard users land on the screen
       const back = next.hotspots.find((h) => h.go === 'back');
-      focusSoon(back ? `${idPrefix}-${back.id}` : `${idPrefix}-held-back`);
+      if (back) focusSoon(`${idPrefix}-${back.id}`);
     } else {
       setFrom(null);
       show(id);
@@ -73,26 +70,6 @@ export function AppPreview({ idPrefix, headline, large = false }: { idPrefix: st
       <p className={styles.label}>
         <CuIcon name="phone" size={16} /> {copy.label}
       </p>
-      <nav className={styles.links} aria-label={copy.linksLabel}>
-        <span className={styles.linksTitle} aria-hidden="true">
-          {copy.linksLabel}:
-        </span>
-        <ul>
-          {appDetailLinks.map((id) => (
-            <li key={id}>
-              <button
-                type="button"
-                id={`${idPrefix}-link-${id}`}
-                className={styles.link}
-                aria-current={current === id ? 'page' : undefined}
-                onClick={() => open(id, `${idPrefix}-link-${id}`)}
-              >
-                {appScreenById(id).held ? copy.heldLink(appScreenById(id).name) : appScreenById(id).name}
-              </button>
-            </li>
-          ))}
-        </ul>
-      </nav>
 
       <figure className={styles.phone} aria-label={copy.frameLabel(screen.name)}>
         <div className={styles.screen}>
@@ -104,12 +81,6 @@ export function AppPreview({ idPrefix, headline, large = false }: { idPrefix: st
               <p className={styles.heldTitle}>{copy.heldTitle(screen.name)}</p>
               <p>{screen.held}</p>
               <p>{copy.heldNext}</p>
-              {screen.kind === 'detail' && (
-                <button type="button" id={`${idPrefix}-held-back`} className={styles.heldBack} onClick={back}>
-                  <span aria-hidden="true">‹ </span>
-                  {copy.back}
-                </button>
-              )}
             </div>
           )}
 

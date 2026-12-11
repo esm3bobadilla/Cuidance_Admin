@@ -13,7 +13,7 @@ It's fully self-contained:
 - the embedded fonts (Newsreader, Archivo, IBM Plex Mono);
 - a bundled React build and the design tool's runtime.
 
-It makes no outside requests. The only outside links are the App Store and Google Play buttons, which go nowhere in the preview (see "Limitations").
+It makes no outside requests. The only outside links are the App Store and Google Play buttons. Since PR #34 they open the live Cuidance web app (`https://alyssaramirez601.github.io/Cuidance_Prototype/app/`) in a new tab.
 
 ## How it's built
 
@@ -34,7 +34,9 @@ The script:
 
 4. **Swaps in two retouched app screens.** It replaces two embedded app-screen images with the cleaned copies in `retouched/` (see "App screen retouch"). Each original is matched by its sha256, so no other image is touched. The other 47 embedded image references are unchanged.
 
-Apart from those two screen images, the website's design, copy, images and phone compositions are not edited.
+5. **Points the store buttons to the live app (PR #34).** The three App Store and three Google Play buttons (the Home page Download App band, the Download App page, and its "Get the Cuidance app today." band) open the live Cuidance web app in a new tab, with `rel="noopener noreferrer"`. Their screen reader label is "Open the Cuidance web app (opens in a new tab)"; the visible text ("App Store", "Google Play") is unchanged.
+
+Apart from those two screen images and the store links, the website's design, copy, images and phone compositions are not edited.
 
 ## App screen retouch (Nov 29, 2026, approved by Team 03)
 
@@ -76,7 +78,7 @@ CLAUDE.md says prototype and wireframe HTML is reference only and new dependenci
 
 ## Limitations
 
-- **App Store and Google Play buttons** don't open: the sandbox blocks new windows, and the links are placeholders in the prototype.
+- **App Store and Google Play buttons** open the live Cuidance web app in a new tab (PR #34). Their visible text still reads "App Store" and "Google Play"; screen readers hear "Open the Cuidance web app (opens in a new tab)".
 - **Privacy, Terms and Accessibility pages** aren't in the prototype; the site shows a short note instead.
 - **Contact form:** nothing is sent.
 - **The Download App right-hand phone** (the Products screen) is mostly empty ("No products in this category yet."), as in the actual screen. Only its recording marks were removed.

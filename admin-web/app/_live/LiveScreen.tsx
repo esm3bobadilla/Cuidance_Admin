@@ -28,7 +28,8 @@ import { WorkflowError } from '../../../shared/workflows/product-workflow';
 import { applyLiveAction, canEditLive, liveActions, publishingAvailable, saveLiveUpdate, validateLiveUpdate } from '../../../shared/workflows/live-workflow';
 import { updateDemo, useDemo } from '../_data/demoStore';
 import { useIdentity } from '../_data/identity';
-import { AppPreview } from './AppPreview';
+import { AppViews } from './AppViews';
+import type { AppView } from '../../../shared/content/live-app-screens';
 import styles from './live.module.css';
 
 export type LiveViewState = 'ready' | 'loading' | 'empty' | 'error' | 'unavailable';
@@ -74,6 +75,8 @@ export function LiveScreen({ surface, state = 'ready' }: { surface: LiveSurface;
   const [device, setDevice] = useState<'desktop' | 'tablet' | 'mobile'>('desktop');
   const [filter, setFilter] = useState('active');
   const [preview, setPreview] = useState<PreviewMode>(state === 'unavailable' ? { kind: 'unavailable' } : { kind: 'current' });
+  // Cuidance App: Live app (default) or Update preview (PR #34)
+  const [appView, setAppView] = useState<AppView>('live');
 
   const [openId, setOpenId] = useState<string | null>(null);
   const [editing, setEditing] = useState<LiveUpdate | null>(null);
@@ -220,6 +223,7 @@ export function LiveScreen({ surface, state = 'ready' }: { surface: LiveSurface;
   };
   const viewPreview = (u: LiveUpdate) => {
     setPreview({ kind: 'update', id: u.id });
+    setAppView('update');
     close();
     focusLater('lv-preview');
   };
@@ -374,7 +378,12 @@ export function LiveScreen({ surface, state = 'ready' }: { surface: LiveSurface;
               id="lv-preview-state"
               label={copy.preview.stateLabel}
               value={previewSelect}
-              onChange={(e) => setPreview({ kind: e.target.value as 'current' | 'next' | 'unavailable' })}
+              onChange={(e) => {
+                const kind = e.target.value as 'current' | 'next' | 'unavailable';
+                setPreview({ kind });
+                // Updates ready to publish show in Update preview, not in the live app
+                if (kind === 'next') setAppView('update');
+              }}
               options={[
                 { value: 'current', label: copy.preview.current },
                 ...(ready.length ? [{ value: 'next', label: copy.preview.next }] : []),
@@ -393,7 +402,7 @@ export function LiveScreen({ surface, state = 'ready' }: { surface: LiveSurface;
               {preview.kind === 'unavailable' ? (
                 <StateMessage kind="unavailable" title={copy.preview.unavailableTitle} body={copy.preview.unavailableBody} />
               ) : surface === 'app' ? (
-                <AppPreview idPrefix="lv-app" headline={headline !== liveCurrent.app.headline ? headline : undefined} />
+                <AppViews idPrefix="lv-app" view={appView} onView={setAppView} headline={headline !== liveCurrent.app.headline ? headline : undefined} />
               ) : (
                 <BrandSiteFrame />
               )}
@@ -605,7 +614,7 @@ export function LiveScreen({ surface, state = 'ready' }: { surface: LiveSurface;
         )}
         <div className={styles.fullStage}>
           {surface === 'app' ? (
-            <AppPreview idPrefix="lv-app-full" headline={headline !== liveCurrent.app.headline ? headline : undefined} large />
+            <AppViews idPrefix="lv-app-full" view={appView} onView={setAppView} headline={headline !== liveCurrent.app.headline ? headline : undefined} large />
           ) : (
             <div className={styles.fullSite} data-device={device}>
               <BrandSiteFrame device={device} large />
@@ -673,7 +682,7 @@ export function LiveScreen({ surface, state = 'ready' }: { surface: LiveSurface;
 
 // ---------- frames
 
-// The App preview is a static, clickable simulation of sample screens: see AppPreview.tsx (PR #33).
+// The App preview: the live app or the Update preview screens, see AppViews.tsx (PR #34) and AppPreview.tsx (PR #33).
 
 // Brand Website preview (Nov 29, 2026): the Team 03 Brand Website prototype, built into
 // public/brand-website/ without its prototype review controls (see docs/Phase-3/brand-website/).
@@ -685,7 +694,7 @@ const brandSitePath = `${base}/brand-website/cuidance-brand-website.html`;
 function BrandSiteFrame({ device = 'desktop', large = false }: { device?: SiteDevice; large?: boolean }) {
   return (
     <figure className={large ? `${styles.siteFrame} ${styles.siteFrameLarge}` : styles.siteFrame} data-device={device}>
-      <iframe key={device} src={`${brandSitePath}?vp=${device}`} title={copy.preview.siteFrameTitle} sandbox="allow-scripts" loading="lazy" className={styles.siteFrameView} />
+      <iframe key={device} src={`${brandSitePath}?vp=${device}`} title={copy.preview.siteFrameTitle} sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" loading="lazy" className={styles.siteFrameView} />
     </figure>
   );
 }

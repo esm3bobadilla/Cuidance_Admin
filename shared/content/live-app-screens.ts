@@ -1,5 +1,6 @@
 /*
- * Live > Cuidance App preview: a static, clickable simulation (PR #33, Dec 10, 2026).
+ * Live > Cuidance App, Update preview: a static, clickable simulation (PR #33, Dec 10, 2026;
+ * named Update preview in PR #34, where it sits beside the Live app view).
  *
  * Sample screen images of the Cuidance app, shown in a phone frame (390 x 844) with
  * clickable areas ("hotspots") placed over the tab bar and a few buttons. Nothing here calls,
@@ -17,15 +18,15 @@
  */
 
 export type AppTab = 'home' | 'explore' | 'saved' | 'partners' | 'profile';
-export type AppScreenId = AppTab | 'result' | 'product' | 'quiz';
-export type AppScreenFile = 'MobileApp_Home.png' | 'MobileApp_Saved.png' | 'MobileApp_Partners.png' | 'MobileApp_GuidanceResult.png' | 'MobileApp_Quiz.png';
+export type AppScreenId = AppTab | 'result';
+export type AppScreenFile = 'MobileApp_Home.png' | 'MobileApp_Saved.png' | 'MobileApp_Partners.png' | 'MobileApp_GuidanceResult.png';
 export type HotspotBox = { left: number; top: number; width: number; height: number };
 export type AppHotspot = { id: string; label: string; box: HotspotBox; go: AppScreenId | 'back' };
 
 export type AppScreen = {
   id: AppScreenId;
   name: string;
-  // Tab screens are reached from the tab bar; detail screens open from a link and have Back
+  // Tab screens are reached from the tab bar; detail screens open from a hotspot and have Back
   kind: 'tab' | 'detail';
   file?: AppScreenFile;
   alt?: string;
@@ -118,44 +119,38 @@ export const appScreens: AppScreen[] = [
     activeTab: 'home',
     hotspots: [{ id: 'result-back', label: 'Back', box: { left: 4, top: 1.5, width: 14, height: 6.5 }, go: 'back' }],
   },
-  {
-    id: 'product',
-    name: 'Product page',
-    kind: 'detail',
-    held: realBrands,
-    tabBar: true,
-    activeTab: 'explore',
-    hotspots: [],
-  },
-  {
-    id: 'quiz',
-    name: 'Quiz',
-    kind: 'detail',
-    file: 'MobileApp_Quiz.png',
-    alt: 'Cuidance App Quiz screen: question 1 of 4, What would you like help exploring today?, with care area choices',
-    tabBar: false,
-    hotspots: [
-      { id: 'quiz-exit', label: 'Exit preview', box: { left: 3, top: 0.5, width: 32, height: 5.5 }, go: 'back' },
-      { id: 'quiz-back', label: 'Back', box: { left: 4.5, top: 93.5, width: 30, height: 6 }, go: 'back' },
-    ],
-  },
 ];
 
 export const appScreenById = (id: AppScreenId) => appScreens.find((s) => s.id === id) ?? appScreens[0];
 
-// Screens offered as simple links above the frame
-export const appDetailLinks: AppScreenId[] = ['result', 'product', 'quiz'];
-
 export const appPreviewCopy = {
-  label: 'Preview · sample screens, not connected to the live app',
+  label: 'Update preview · shows proposed changes before they go live. Not connected to the live app.',
   frameLabel: (screen: string) => `Cuidance App sample screen: ${screen}`,
-  linksLabel: 'Open a screen',
   tabBarLabel: 'App tabs',
   tabLabel: (tab: string) => `${tab} tab`,
   showing: (screen: string) => `Showing ${screen}`,
-  // A held screen's link in the "Open a screen" row, e.g. "Product page (held back)"
-  heldLink: (screen: string) => `${screen} (held back)`,
   heldTitle: (screen: string) => `${screen} screen held back`,
   heldNext: 'An updated sample screen without brand names is needed from Team 03.',
-  back: 'Back',
+};
+
+// ---------- Live app view (PR #34)
+// Live > Cuidance App can also show the real, public Cuidance app (the team's GitHub Pages
+// build) in the same phone frame. It's a plain web page in a frame: Admin Web sends it nothing,
+// and the frame can't reach Admin Web. Admin Web has no Content Security Policy today; if one is
+// added, frame-src must allow exactly this address.
+export const liveAppUrl = 'https://alyssaramirez601.github.io/Cuidance_Prototype/app/';
+
+// The app is laid out for a 390 x 844 phone; the frame draws it at that size and scales it down
+export const liveAppViewport = { width: 390, height: 844 };
+
+export type AppView = 'live' | 'update';
+
+export const appViewCopy = {
+  toggleLabel: 'App view',
+  views: { live: 'Live app', update: 'Update preview' } satisfies Record<AppView, string>,
+  liveLabel: 'Live app · this is the real Cuidance app. Signing in uses real accounts.',
+  frameTitle: 'Cuidance app, live',
+  openNewTab: 'Open in new tab',
+  openNewTabHidden: '(opens the live Cuidance app in a new tab)',
+  newTabNote: 'Sign-in may only work in the new tab.',
 };

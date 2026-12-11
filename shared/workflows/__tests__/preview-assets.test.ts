@@ -1,10 +1,10 @@
 // PR #33: Product Library type illustrations and the Live App preview screens.
 // Run with `npm test` in admin-web.
 import assert from 'node:assert/strict';
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, it } from 'node:test';
-import { appDetailLinks, appScreens, appTabs } from '../../content/live-app-screens';
+import { appScreens, appTabs, liveAppUrl, liveAppViewport } from '../../content/live-app-screens';
 import { productSeed } from '../../content/product-library';
 import { productTypeAlt, productTypeByCategory, productTypeByProduct, productTypeImageFor, productTypeUnmatched } from '../../content/product-type-images';
 
@@ -43,8 +43,13 @@ describe('Product Library type illustrations', () => {
 });
 
 describe('Live App preview screens', () => {
-  it('has a screen for every tab and every detail link', () => {
-    for (const id of [...appTabs.map((t) => t.id), ...appDetailLinks]) assert.ok(appScreens.some((s) => s.id === id), id);
+  it('has a screen for every tab', () => {
+    for (const id of appTabs.map((t) => t.id)) assert.ok(appScreens.some((s) => s.id === id), id);
+  });
+
+  it('can reach every detail screen from a hotspot (there is no link row)', () => {
+    const targets = new Set(appScreens.flatMap((s) => s.hotspots.map((h) => h.go)));
+    for (const s of appScreens.filter((x) => x.kind === 'detail')) assert.ok(targets.has(s.id), s.id);
   });
 
   it('shows an image with alt text, or is held back with a reason and no image', () => {
@@ -67,5 +72,20 @@ describe('Live App preview screens', () => {
         const { left, top, width, height } = h.box;
         assert.ok(left >= 0 && top >= 0 && left + width <= 100 && top + height <= 100, `${s.id}/${h.id}`);
       }
+  });
+});
+
+// PR #34: the live app view and the brand website's store buttons
+describe('Live app view and brand website links', () => {
+  it('embeds exactly the public Cuidance app address, at the phone shape', () => {
+    assert.equal(liveAppUrl, 'https://alyssaramirez601.github.io/Cuidance_Prototype/app/');
+    assert.deepEqual(liveAppViewport, { width: 390, height: 844 });
+  });
+
+  it('points every App Store and Google Play button to the live app, in a new tab, with its label', () => {
+    const html = readFileSync(resolve(repo, 'admin-web/public/brand-website/cuidance-brand-website.html'), 'utf8');
+    assert.ok(!html.includes('apps.apple.com') && !html.includes('play.google.com'), 'a store link is left');
+    const link = `href=\\"${liveAppUrl}\\" target=\\"_blank\\" rel=\\"noopener noreferrer\\" aria-label=\\"Open the Cuidance web app (opens in a new tab)\\"`;
+    assert.equal(html.split(link).length - 1, 6);
   });
 });
